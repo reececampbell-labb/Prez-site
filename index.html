@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prez Digital | Socials for Newcastle venues</title>
+<meta name="description" content="Send me your photos and what's on. I turn it into 3 posts and 3 stories a week for your pub, club or business. Newcastle local. $419 a month.">
+<meta property="og:title" content="Prez Digital | Socials for Newcastle venues">
+<meta property="og:description" content="You send the photos and what's on. I turn it into 3 posts and 3 stories a week.">
+<meta property="og:image" content="img/work-sign.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe7; --paper-2:#e9e3d7; --ink:#1d1d1f; --ink-2:#55524c;
+  --blue:#24A4CC; --blue-deep:#147a9a; --line:#d6cfc1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:18px;line-height:1.55;font-variation-settings:"wdth" 100}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;color:var(--blue-deep);font-variation-settings:"SOFT" 0,"WONK" 0}
+
+/* header */
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{height:30px;width:auto}
+.call{font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
+.call span{color:var(--ink-2);font-weight:500}
+
+/* hero */
+.hero{padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:1fr}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-2);margin-bottom:18px}
+h1{font-weight:850;font-variation-settings:"wdth" 82;font-size:clamp(44px,11vw,84px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+h1 .b{color:var(--blue)}
+.lede{margin-top:22px;font-size:20px;max-width:34em;color:var(--ink)}
+.btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:15px 22px;border-radius:4px;font-weight:800;text-decoration:none;font-size:17px;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--paper-2)}
+.note{margin-top:14px;font-size:15px;color:var(--ink-2)}
+
+.fan{position:relative;height:500px;max-width:440px;margin:0 auto;width:100%;display:none}
+.fan img{position:absolute;width:58%;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.fan img:nth-child(1){left:2%;top:60px;transform:rotate(-7deg)}
+.fan img:nth-child(2){left:40%;top:30px;transform:rotate(5deg)}
+.fan img:nth-child(3){left:20%;top:120px;transform:rotate(-1deg);z-index:2}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-weight:850;font-variation-settings:"wdth" 85;font-size:clamp(32px,6.5vw,52px);line-height:1;text-transform:uppercase;margin-bottom:20px}
+.intro{max-width:36em;color:var(--ink-2);font-size:19px}
+
+.steps{list-style:none;margin-top:36px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{font-weight:900;font-size:40px;line-height:1;color:var(--blue)}
+.steps h3{font-size:21px;font-weight:800;margin-bottom:4px}
+.steps p{color:var(--ink-2)}
+
+.bar{background:var(--ink);color:var(--paper);border-top:0}
+.bar h2{color:#fff}
+.bar .intro{color:#c9c4b9}
+.bar em{color:var(--blue)}
+.whats-on{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.whats-on span{border:1px solid #4a4843;padding:8px 14px;border-radius:999px;font-size:16px;color:#e8e3d8}
+
+.work-grid{margin-top:32px;display:grid;grid-template-columns:1fr;gap:18px}
+.work-grid figure img{border:1px solid var(--line)}
+.work-grid figcaption{font-size:15px;color:var(--ink-2);margin-top:8px}
+
+.quote{margin-top:48px;padding:28px 0 0;border-top:3px solid var(--ink);max-width:640px}
+.quote p{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(28px,5.5vw,40px);line-height:1.15}
+.quote cite{display:block;margin-top:12px;font-style:normal;font-size:16px;color:var(--ink-2)}
+
+.price{display:grid;gap:36px;grid-template-columns:1fr}
+.tag{background:#fff;border:2px solid var(--ink);padding:28px;border-radius:6px}
+.tag .amt{font-weight:900;font-variation-settings:"wdth" 80;font-size:80px;line-height:1}
+.tag .amt small{font-size:22px;font-weight:700;font-variation-settings:"wdth" 100;color:var(--ink-2)}
+.tag ul{list-style:none;margin-top:20px}
+.tag li{padding:10px 0;border-top:1px solid var(--paper-2)}
+.tag li b{font-weight:800}
+.free h3{font-size:24px;font-weight:850;margin-bottom:10px}
+.free p{color:var(--ink-2);margin-bottom:12px}
+
+.contact{background:var(--blue);border-top:0;color:#06222c}
+.contact h2{color:#fff}
+.contact .intro{color:#06222c}
+.ways{margin-top:30px;display:grid;gap:12px;max-width:520px}
+.ways a{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--ink);text-decoration:none;padding:18px 20px;border-radius:4px;font-weight:800;font-size:19px}
+.ways a span{font-weight:500;color:var(--ink-2);font-size:15px}
+.ways a:hover{background:var(--ink);color:#fff}
+.ways a:hover span{color:#bbb}
+
+footer{padding:28px 0 40px;font-size:14px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (min-width:820px){
+  .hero{padding:80px 0 64px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}
+  .fan{display:block}
+  .steps li{grid-template-columns:90px 1fr}
+  .work-grid{grid-template-columns:repeat(3,1fr)}
+  .price{grid-template-columns:1fr 1fr;align-items:start}
+  section{padding:88px 0}
+}
+@media (max-width:420px){
+  .call span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="./"><img src="img/logo.png" alt="Prez Digital" width="600" height="117"></a>
+    <a class="call" href="tel:+61415390241"><span>Call or text </span>0415 390 241</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Socials for Newcastle pubs, clubs &amp; venues</p>
+      <h1>You send the photos.<br><span class="b">I'll run the page.</span></h1>
+      <p class="lede">I'm Reece. I live in Newcastle and work behind a bar, so I know how hard it is to keep a venue's page going on a busy week. Send me your photos and what's on, and I'll turn it into <strong>3 posts and 3 stories every week</strong>.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">Get a free mock-up week</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <p class="note">Free mock-up week first. All done remotely, so no one needs to come out to your venue.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="img/work-registrations.jpg" alt="" width="720" height="900">
+      <img src="img/work-singlets.jpg" alt="" width="720" height="900">
+      <img src="img/work-sign.jpg" alt="" width="720" height="900">
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it <em>works</em></h2>
+    <p class="intro">It fits around running a venue. Five minutes from you each week, the rest is on me.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>You send photos and what's on</h3><p>Straight off your phone. The band on Saturday, the new special, the meat raffle, a packed Friday night. A quick text with the details is plenty.</p></div></li>
+      <li><span class="n">2</span><div><h3>I make the week's posts</h3><p>3 posts and 3 stories, with the captions written, in a look that's yours. Not a template every other venue is using.</p></div></li>
+      <li><span class="n">3</span><div><h3>You give it the OK</h3><p>Nothing goes up until you've seen it. Then I schedule it on Facebook and Instagram so your page stays active all week.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="bar">
+  <div class="wrap">
+    <h2>Built for <em>venues</em></h2>
+    <p class="intro">Pubs, clubs, bowlos and local businesses that already have a page but never have time to post on it. If your last post was three weeks ago, this is for you.</p>
+    <div class="whats-on">
+      <span>Live music</span><span>Trivia night</span><span>Meat raffle</span><span>Footy on the big screen</span><span>Bistro specials</span><span>Happy hour</span><span>Functions</span><span>Members' draw</span><span>New on tap</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Recent <em>work</em></h2>
+    <p class="intro">I run the socials for Singleton Greyhounds RLFC. Same deal: the club sends what's happening, I turn it into posts people actually stop on.</p>
+    <div class="work-grid">
+      <figure><img src="img/work-registrations.jpg" alt="Singleton Greyhounds 2027 registrations post" width="720" height="900" loading="lazy"><figcaption>2027 registrations, early bird push</figcaption></figure>
+      <figure><img src="img/work-singlets.jpg" alt="Singleton Greyhounds pre-season singlets post" width="720" height="900" loading="lazy"><figcaption>Pre-season singlet orders</figcaption></figure>
+      <figure><img src="img/work-sign.jpg" alt="Singleton Greyhounds clubhouse sign sponsorship post" width="720" height="900" loading="lazy"><figcaption>Selling sponsor spots on the clubhouse sign</figcaption></figure>
+    </div>
+    <blockquote class="quote">
+      <p>"Landed a client off ten emails."</p>
+      <cite>Eden, Vista Property Visuals</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap price">
+    <div class="tag">
+      <div class="amt">$419<small> / month</small></div>
+      <ul>
+        <li><b>3 posts</b> a week</li>
+        <li><b>3 stories</b> a week</li>
+        <li>Captions written for you</li>
+        <li>Scheduled on Facebook and Instagram</li>
+        <li>You OK everything first</li>
+        <li>All done remotely, no site visits</li>
+      </ul>
+    </div>
+    <div class="free">
+      <h2>Try a week <em>free</em></h2>
+      <h3>See it before you pay a cent.</h3>
+      <p>Send me a handful of photos and what's coming up. I'll mock up a full week of posts for your page so you can see exactly what you'd get.</p>
+      <p>If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
+      <a class="btn main" href="#contact">Get my free week</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Have a <em style="color:#fff">yarn</em></h2>
+    <p class="intro">Call, text or DM. I usually get back to you the same day.</p>
+    <div class="ways">
+      <a href="tel:+61415390241">0415 390 241 <span>Call</span></a>
+      <a href="sms:+61415390241">Send a text <span>SMS</span></a>
+      <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital <span>Instagram</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Prez Digital &middot; Newcastle, NSW</span>
+    <span>ABN 58 142 194 381</span>
+  </div>
+</footer>
+
+</body>
+</html>
