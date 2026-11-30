@@ -156,7 +156,8 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .phone .cap2 b{color:#111}
 .phone .cap2 i{display:block;height:6px;border-radius:3px;background:#eee;margin-top:6px;width:70%}
 .phone .ig{display:flex;align-items:center;gap:8px;padding:32px 10px 8px;font-size:10px;font-weight:700;color:#111}
-.phone .ig .pfp{flex:none;width:24px;height:24px;border-radius:50%;background:#1a1612;color:#faf7f2;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;letter-spacing:-.04em;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #c2622d}
+.phone .ig .ring-ig{flex:none;width:30px;height:30px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block}
+.phone .ig .pfp{width:100%;height:100%;border-radius:50%;background:#1a1612;color:#faf7f2;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;letter-spacing:-.04em;border:2px solid #fff}
 .phone .ig .pfp em{font-style:normal;color:#e8a45c}
 .phone .ig span{display:flex;flex-direction:column;line-height:1.15}
 .phone .ig small{font-weight:400;font-size:8px;color:#666}
@@ -212,7 +213,10 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .cap{font-size:14px;color:#6b685f;margin-top:10px}
 
 .feed-h{margin-top:64px;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
-.feed-h span{font-size:13px;font-weight:500;color:#6b685f}
+.feed-nav{display:flex;gap:8px}
+.fbtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:#fff;color:#16181d;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.fbtn:hover{background:#24A4CC;color:#fff;border-color:#24A4CC}
+.fbtn:disabled{opacity:.3;cursor:default;background:#fff;color:#16181d;border-color:rgba(0,0,0,.18)}
 .feed{margin-top:16px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .feed img{flex:none;width:min(46vw,220px);aspect-ratio:9/16;object-fit:cover;border-radius:16px;scroll-snap-align:start;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .35s}
 .feed img:hover{transform:translateY(-6px)}
@@ -285,7 +289,7 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .addon p{flex-basis:100%;color:var(--mute);font-size:15px}
 
 /* free week */
-.free{position:relative;overflow:hidden;border-radius:28px;margin:0 20px;padding:72px 24px;text-align:center;background:var(--blue);color:#fff;isolation:isolate}
+.free{position:relative;overflow:hidden;border-radius:28px;margin:0 20px 0;padding:72px 24px;text-align:center;background:var(--blue);color:#fff;isolation:isolate}
 .free::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,#24A4CC,#5cc8ea,#147a9a,#24A4CC);animation:spin 14s linear infinite;opacity:.9}
 .free::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:26px;background:radial-gradient(ellipse at top,#2bb2db,#1a8db1 70%)}
 .free h2{font-size:clamp(40px,8vw,96px)}
@@ -369,7 +373,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div class="nav-in">
     <a class="logo-l" href="#top" aria-label="Prez Digital home"><img src="img/logo-white.png" alt="Prez Digital" width="600" height="117"></a>
     <div class="nav-links">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#advice">Free advice</a><a href="#plans">Plans</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#plans">Plans</a><a href="#advice">Free advice</a><a href="#contact">Contact</a>
     </div>
     <a class="pill" href="#free">Free week <span class="arrow">→</span></a>
   </div>
@@ -436,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <div class="tags"><span>Posts</span><span>Stories</span><span>Captions</span><span>Scheduling</span></div>
         </div>
         <div class="phone" aria-hidden="true"><div class="scr">
-          <div class="ig"><i class="pfp">D<em>.</em></i><span>daybreakcoffee<small>Newcastle, NSW</small></span><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <div class="ig"><i class="ring-ig"><i class="pfp">D<em>.</em></i></i><span>daybreakcoffee<small>Newcastle, NSW</small></span><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
           <img src="img/post-coffee.jpg" alt="" width="720" height="900">
           <div class="acts">
             <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
@@ -481,21 +485,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <p class="label rv"><b>03</b> How it works</p>
-    <h2 class="rv">Three steps. <span class="it">That's it.</span></h2>
-    <div class="steps">
-      <div class="step rv"><span class="k">i.</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div>
-      <div class="step rv"><span class="k">ii.</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div>
-      <div class="step rv"><span class="k">iii.</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. Then it's scheduled on Facebook and Instagram, all week, every week.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="work" id="work">
   <div class="wrap">
-    <p class="label rv"><b>04</b> Selected work</p>
+    <p class="label rv"><b>03</b> Selected work</p>
     <h2 class="rv">Made to <span class="it">stop the scroll.</span></h2>
     <p class="lead rv">Sample posts we designed for different kinds of local business.</p>
     <div class="shots">
@@ -503,7 +495,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <figure class="rv d1"><div class="shot"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></div><figcaption class="cap">Gym, challenge launch</figcaption></figure>
       <figure class="rv d2"><div class="shot"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></div><figcaption class="cap">Florist, delivery promo</figcaption></figure>
     </div>
-    <h3 class="feed-h rv">From our own feed <span>swipe →</span></h3>
+    <h3 class="feed-h rv">From our own feed <span class="feed-nav"><button type="button" class="fbtn" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" class="fbtn" data-dir="1" aria-label="Next">&rarr;</button></span></h3>
     <div class="feed rv">
       <img src="img/feed-presence.jpg" alt="Presence, by design story" width="540" height="960">
       <img src="img/feed-cover1.jpg" alt="Pinned cover, part 1" width="540" height="960">
@@ -518,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="reviews">
   <div class="wrap">
-    <p class="label rv"><b>05</b> Reviews</p>
+    <p class="label rv"><b>04</b> Reviews</p>
     <h2 class="rv">Don't take <span class="it">our word.</span></h2>
     <div class="revs">
       <figure class="rev big rv">
@@ -550,39 +542,35 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <span>Photo coming soon</span>
     </div>
     <div class="meet-text">
-      <p class="label rv"><b>06</b> Meet me</p>
+      <p class="label rv"><b>05</b> Meet me</p>
       <h2 class="rv">G'day, I'm <span class="it">Reece.</span></h2>
       <p class="lead rv">I'm young, I grew up on the apps your customers scroll every day, and I know what makes people stop on a post. But I've also done the hard yards. I've worked shifts in the mines and nights behind a bar, so I know what it's like to be flat out all week and still need the business to look the part.</p>
-      <p class="lead rv">I've got a Cert III in Visual Arts and Design, and it goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
+      <p class="lead rv">I've spent the last six years painting murals and large-scale artwork, and I've got a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
       <p class="lead rv">When you message Prez, you're talking to me. Not a call centre.</p>
-      <div class="facts rv"><span>Newcastle local</span><span>Cert III Visual Arts &amp; Design</span><span>Ex-mines</span><span>Behind the bar</span></div>
+      <div class="facts rv"><span>Newcastle local</span><span>Cert III Visual Arts &amp; Design</span><span>6 years of mural art</span><span>Ex-mines</span><span>Behind the bar</span></div>
       <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<section id="advice">
+<section id="how">
   <div class="wrap">
-    <p class="label rv"><b>07</b> Free advice</p>
-    <h2 class="rv">On the <span class="it">house.</span></h2>
-    <p class="lead rv">Doing it yourself for now? Start here.</p>
-    <div class="tips">
-      <div class="tip rv"><span>01</span><b>Post your real work.</b><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
-      <div class="tip rv d1"><span>02</span><b>Consistent beats constant.</b><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
-      <div class="tip rv d2"><span>03</span><b>Win the first second.</b><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
-      <div class="tip rv"><span>04</span><b>Fix your bio.</b><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
-      <div class="tip rv d1"><span>05</span><b>Reply to everyone.</b><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
-      <div class="tip rv d2"><span>06</span><b>End with an ask.</b><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
+    <p class="label rv"><b>06</b> How it works</p>
+    <h2 class="rv">Three steps. <span class="it">That's it.</span></h2>
+    <div class="steps">
+      <div class="step rv"><span class="k">i.</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div>
+      <div class="step rv"><span class="k">ii.</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div>
+      <div class="step rv"><span class="k">iii.</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. Then it's scheduled on Facebook and Instagram, all week, every week.</p></div>
     </div>
-    <p class="more rv">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
   </div>
 </section>
 
 <div class="wrap"><div class="divider rv" aria-hidden="true"><i></i><i></i></div></div>
+
 <section id="plans" style="position:relative;overflow:hidden">
   <div class="ring spin r" style="width:640px;height:640px;left:-320px;top:220px"></div>
   <div class="wrap">
-    <p class="label rv"><b>08</b> Plans</p>
+    <p class="label rv"><b>07</b> Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="plans">
       <div class="plan hot rv">
@@ -640,9 +628,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
+<div class="free rv" id="free">
+  <h2>Try a week <span class="it">free.</span></h2>
+  <p>Send us a handful of photos and what's coming up. We'll mock up a full week of posts for your page. If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
+  <a class="btn" href="#contact">Get my free week <span class="arrow">→</span></a>
+</div>
+
+<section id="faq">
   <div class="wrap">
-    <p class="label rv"><b>09</b> Questions</p>
+    <p class="label rv"><b>08</b> Questions</p>
     <h2 class="rv">Good <span class="it">questions.</span></h2>
     <div class="faq">
       <details class="rv"><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design, captions and scheduling.</p></details>
@@ -655,11 +649,22 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   </div>
 </section>
 
-<div class="free rv" id="free">
-  <h2>Try a week <span class="it">free.</span></h2>
-  <p>Send us a handful of photos and what's coming up. We'll mock up a full week of posts for your page. If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
-  <a class="btn" href="#contact">Get my free week <span class="arrow">→</span></a>
-</div>
+<section id="advice">
+  <div class="wrap">
+    <p class="label rv"><b>09</b> Free advice</p>
+    <h2 class="rv">On the <span class="it">house.</span></h2>
+    <p class="lead rv">Doing it yourself for now? Start here.</p>
+    <div class="tips">
+      <div class="tip rv"><span>01</span><b>Post your real work.</b><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
+      <div class="tip rv d1"><span>02</span><b>Consistent beats constant.</b><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
+      <div class="tip rv d2"><span>03</span><b>Win the first second.</b><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
+      <div class="tip rv"><span>04</span><b>Fix your bio.</b><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
+      <div class="tip rv d1"><span>05</span><b>Reply to everyone.</b><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
+      <div class="tip rv d2"><span>06</span><b>End with an ask.</b><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
+    </div>
+    <p class="more rv">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
+  </div>
+</section>
 
 <section id="contact">
   <div class="wrap contact-grid">
@@ -675,6 +680,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     </div>
   </div>
 </section>
+
 
 <footer>
   <div class="wrap">
@@ -719,5 +725,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   window.addEventListener('scroll',sticky,{passive:true});sticky();
 })();
 </script>
+<script>(function(){var f=document.querySelector('.feed');if(!f)return;var b=document.querySelectorAll('.fbtn');function u(){var m=f.scrollWidth-f.clientWidth;b[0].disabled=f.scrollLeft<4;b[1].disabled=f.scrollLeft>m-4;document.querySelector('.feed-nav').style.display=m>4?'':'none'}b.forEach(function(x){x.addEventListener('click',function(){f.scrollBy({left:x.dataset.dir*f.clientWidth*.8,behavior:'smooth'})})});f.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})();</script>
 </body>
 </html>
