@@ -106,7 +106,7 @@ h1 .it{font-weight:400;letter-spacing:-.03em;color:var(--blue-2)}
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg)}
 .track{display:flex;width:max-content;animation:scroll 32s linear infinite}
 .track span{font-weight:800;font-variation-settings:"wdth" 90;font-size:clamp(26px,5vw,48px);letter-spacing:-.02em;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
-.track span::after{content:"✦";color:var(--blue);font-size:.6em}
+.track span::after{content:"";width:.28em;height:.28em;background:var(--blue);transform:rotate(45deg);flex:none}
 .track span:nth-child(even){font-family:"Fraunces",serif;font-style:italic;font-weight:400;text-transform:none;color:var(--mute)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
@@ -123,6 +123,12 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .statement .dim{color:#4a4b50;transition:color .6s}
 .statement .on .dim{color:var(--text)}
 .statement .it{color:var(--blue-2);font-weight:400}
+
+.why{margin-top:48px;display:grid;gap:0;grid-template-columns:1fr;border-top:1px solid var(--line)}
+.why>div{padding:24px 0;border-bottom:1px solid var(--line)}
+.why b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.why p{color:var(--mute);max-width:28em}
+@media (min-width:760px){.why{grid-template-columns:repeat(3,1fr);gap:32px;border-top:0}.why>div{border-bottom:0;border-top:2px solid var(--line);padding-top:22px}.why>div:first-child{border-top-color:var(--blue)}}
 
 /* services bento */
 .bento{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
@@ -207,6 +213,16 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .feed img:nth-child(2){border-radius:16px 0 0 16px;margin-right:-12px}
 .feed img:nth-child(3){border-radius:0;margin-right:-12px}
 .feed img:nth-child(4){border-radius:0 16px 16px 0}
+
+.tips{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
+.tip{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transition:border-color .3s,transform .35s}
+.tip.in:hover{border-color:rgba(92,200,234,.5);transform:translateY(-4px)}
+.tip span{font-family:"Fraunces",serif;font-style:italic;color:var(--blue);font-size:22px}
+.tip b{display:block;font-size:21px;font-weight:800;margin:14px 0 6px;letter-spacing:-.01em}
+.tip p{color:var(--mute);font-size:16px}
+.more{margin-top:22px;color:var(--mute)}
+.more a{color:var(--blue-2)}
+@media (min-width:760px){.tips{grid-template-columns:repeat(3,1fr)}}
 
 /* plans */
 .plans{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
@@ -301,7 +317,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   .step .k{font-size:44px}
   .shots{grid-template-columns:repeat(3,1fr)}
   .plans{grid-template-columns:repeat(3,1fr)}
-  .addons{grid-template-columns:repeat(3,1fr)}
+  .addons{grid-template-columns:1fr 1fr}
   .free{margin:0 32px;padding:110px 40px}
   .contact-grid{grid-template-columns:1fr 1fr;align-items:end}
   section{padding:140px 0}
@@ -319,7 +335,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div class="nav-in">
     <a class="logo-l" href="#top" aria-label="Prez Digital home"><img src="img/logo-white.png" alt="Prez Digital" width="600" height="117"></a>
     <div class="nav-links">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#plans">Plans</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#advice">Free advice</a><a href="#plans">Plans</a><a href="#contact">Contact</a>
     </div>
     <a class="pill" href="#free">Free week <span class="arrow">→</span></a>
   </div>
@@ -334,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 100 100">
       <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-      <text><textPath href="#circ" textLength="236" lengthAdjust="spacing">Presence by design ✦ Prez Digital ✦</textPath></text>
+      <text><textPath href="#circ" textLength="236" lengthAdjust="spacing">Presence by design • Prez Digital •</textPath></text>
     </svg>
     <div class="core"><img src="img/mark.png" alt="" width="240" height="240"></div>
   </div>
@@ -354,16 +370,21 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Account management</span><span>custom packs</span>
-    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Account management</span><span>custom packs</span>
+    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Social media</span><span>custom packs</span>
+    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Social media</span><span>custom packs</span>
   </div>
 </div>
 
 <section class="statement" style="position:relative;overflow:hidden">
   <div class="ring spin" style="width:520px;height:520px;right:-180px;top:40px"></div><div class="ring spin r" style="width:340px;height:340px;right:-90px;top:130px"></div>
   <div class="wrap">
-    <p class="label rv"><b>01</b> The idea</p>
-    <p id="words">Most businesses don't have a marketing problem. They have a <span class="it">presence</span> problem.</p>
+    <p class="label rv"><b>01</b> Why it matters</p>
+    <p id="words">Modern customers. Modern <span class="it">marketing.</span></p>
+    <div class="why">
+      <div class="rv"><b>They check you first.</b><p>Before anyone calls, books or walks in, they look you up. Your page is your first impression.</p></div>
+      <div class="rv d1"><b>Quiet looks closed.</b><p>A page that hasn't posted in weeks makes people wonder if you're still open.</p></div>
+      <div class="rv d2"><b>Seen means chosen.</b><p>The business that shows up in the feed every week is the one people remember when they need it.</p></div>
+    </div>
   </div>
 </section>
 
@@ -382,9 +403,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         </div>
         <div class="phone" aria-hidden="true"><div class="scr">
           <div class="ig"><i></i>yourbusiness</div>
-          <img src="img/work-singlets.jpg" alt="" width="720" height="900" loading="lazy">
+          <img src="img/work-singlets.jpg" alt="" width="720" height="900">
           <div class="acts"><b></b><b></b><b></b></div>
-          <div class="cap2"><b>yourbusiness</b> Orders close Monday. Don't miss out 👀<i></i></div>
+          <div class="cap2"><b>yourbusiness</b> Orders close Monday. Don't miss out.<i></i></div>
         </div></div>
       </article>
       <article class="cell rv d1">
@@ -399,33 +420,22 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <p>Launches, offers, events and promos that get people through the door.</p>
         <div class="mock bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </article>
-      <article class="cell rv acct">
-        <span class="n">04</span>
-        <h3>Account <span class="it">management</span></h3>
-        <p>We run the page day to day. Replies, comments and DMs handled, so it never goes quiet.</p>
-        <div class="mock dms" aria-hidden="true"><p class="them">Hey, are you open Sunday?</p><p class="us">We sure are, 9 till 3. See you then!</p></div>
-      </article>
       <article class="cell web rv d1">
-        <div><span class="n">05</span>
+        <div><span class="n">04</span>
         <h3>Websites</h3>
-        <p>Designed, built and looked after every month. Here's a sample we designed.</p>
+        <p>Designed, built, hosted and looked after every month. Here's a sample we designed.</p>
         </div>
-        <div class="mock browser" aria-hidden="true"><div class="bar"><b></b><b></b><b></b><span>halcyon.studio</span></div><img src="img/sample-site.jpg" alt="" width="960" height="600" loading="lazy"></div>
+        <div class="mock browser" aria-hidden="true"><div class="bar"><b></b><b></b><b></b><span>halcyon.studio</span></div><img src="img/sample-site.jpg" alt="" width="960" height="600"></div>
       </article>
       <article class="cell rv">
-        <span class="n">06</span>
+        <span class="n">05</span>
         <h3>Custom <span class="it">packs</span></h3>
         <p>Need something different? We build a pack around your business.</p>
       </article>
-      <article class="cell wide rv d1">
-        <span class="n">07</span>
+      <article class="cell rv d1">
+        <span class="n">06</span>
         <h3>Branding</h3>
         <p>Colours, fonts and a feed that all feel like one business.</p>
-      </article>
-      <article class="cell wide rv d2">
-        <span class="n">08</span>
-        <h3>Remote, <span class="it">easy.</span></h3>
-        <p>No shoots, no site visits. Five minutes from you a week.</p>
       </article>
     </div>
   </div>
@@ -449,20 +459,37 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <h2 class="rv">Made to <span class="it">stop the scroll.</span></h2>
     <p class="lead rv">A few recent posts for Singleton Greyhounds RLFC.</p>
     <div class="shots">
-      <figure class="rv"><div class="shot"><img src="img/work-registrations.jpg" alt="2027 registrations post" width="720" height="900" loading="lazy"></div><figcaption class="cap">Registrations, early bird push</figcaption></figure>
-      <figure class="rv d1"><div class="shot"><img src="img/work-singlets.jpg" alt="Pre-season singlets post" width="720" height="900" loading="lazy"></div><figcaption class="cap">Merch drop</figcaption></figure>
-      <figure class="rv d2"><div class="shot"><img src="img/work-sign.jpg" alt="Clubhouse sign sponsorship post" width="720" height="900" loading="lazy"></div><figcaption class="cap">Selling sponsor spots</figcaption></figure>
+      <figure class="rv"><div class="shot"><img src="img/work-registrations.jpg" alt="2027 registrations post" width="720" height="900"></div><figcaption class="cap">Registrations, early bird push</figcaption></figure>
+      <figure class="rv d1"><div class="shot"><img src="img/work-singlets.jpg" alt="Pre-season singlets post" width="720" height="900"></div><figcaption class="cap">Merch drop</figcaption></figure>
+      <figure class="rv d2"><div class="shot"><img src="img/work-sign.jpg" alt="Clubhouse sign sponsorship post" width="720" height="900"></div><figcaption class="cap">Selling sponsor spots</figcaption></figure>
     </div>
     <h3 class="feed-h rv">From our own feed <span>swipe →</span></h3>
     <div class="feed rv">
-      <img src="img/feed-presence.jpg" alt="Presence, by design story" width="540" height="960" loading="lazy">
-      <img src="img/feed-cover1.jpg" alt="Pinned cover, part 1" width="540" height="960" loading="lazy">
-      <img src="img/feed-cover2.jpg" alt="Pinned cover, part 2" width="540" height="960" loading="lazy">
-      <img src="img/feed-cover3.jpg" alt="Pinned cover, part 3" width="540" height="960" loading="lazy">
-      <img src="img/feed-waves.jpg" alt="Be there story, waves" width="540" height="960" loading="lazy">
-      <img src="img/feed-echo.jpg" alt="Be there story, echo" width="540" height="960" loading="lazy">
-      <img src="img/feed-proverbs.jpg" alt="Proverbs 22:29 story" width="540" height="960" loading="lazy">
+      <img src="img/feed-presence.jpg" alt="Presence, by design story" width="540" height="960">
+      <img src="img/feed-cover1.jpg" alt="Pinned cover, part 1" width="540" height="960">
+      <img src="img/feed-cover2.jpg" alt="Pinned cover, part 2" width="540" height="960">
+      <img src="img/feed-cover3.jpg" alt="Pinned cover, part 3" width="540" height="960">
+      <img src="img/feed-waves.jpg" alt="Be there story, waves" width="540" height="960">
+      <img src="img/feed-echo.jpg" alt="Be there story, echo" width="540" height="960">
+      <img src="img/feed-proverbs.jpg" alt="Proverbs 22:29 story" width="540" height="960">
     </div>
+  </div>
+</section>
+
+<section id="advice">
+  <div class="wrap">
+    <p class="label rv"><b>05</b> Free advice</p>
+    <h2 class="rv">On the <span class="it">house.</span></h2>
+    <p class="lead rv">Doing it yourself for now? Start here.</p>
+    <div class="tips">
+      <div class="tip rv"><span>01</span><b>Post your real work.</b><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
+      <div class="tip rv d1"><span>02</span><b>Consistent beats constant.</b><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
+      <div class="tip rv d2"><span>03</span><b>Win the first second.</b><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
+      <div class="tip rv"><span>04</span><b>Fix your bio.</b><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
+      <div class="tip rv d1"><span>05</span><b>Reply to everyone.</b><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
+      <div class="tip rv d2"><span>06</span><b>End with an ask.</b><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
+    </div>
+    <p class="more rv">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
   </div>
 </section>
 
@@ -470,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <section id="plans" style="position:relative;overflow:hidden">
   <div class="ring spin r" style="width:640px;height:640px;left:-320px;top:220px"></div>
   <div class="wrap">
-    <p class="label rv"><b>05</b> Plans</p>
+    <p class="label rv"><b>06</b> Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="plans">
       <div class="plan hot rv">
@@ -483,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <li>Stories every week</li>
           <li>Monthly content plan</li>
           <li>Marketing ideas and promos</li>
-          <li>Captions and scheduling done for you</li>
+          <li>Captions written and posted for you</li>
         </ul>
         <a class="btn solid" href="#free">Start with a free week</a>
       </div>
@@ -494,7 +521,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <ul>
           <li>12 posts a month</li>
           <li>Captions written for you</li>
-          <li>Scheduled on Facebook and Instagram</li>
+          <li>Posted for you on Facebook and Instagram</li>
           <li>You OK everything first</li>
         </ul>
         <a class="btn line" href="#free">Start with a free week</a>
@@ -514,16 +541,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     </div>
     <div class="addons">
       <div class="addon rv">
-        <h3><small>Add-on</small>Account management</h3>
-        <span class="p">$349<small> / month</small></span>
-        <p>We run the page for you. Replies to comments and DMs, daily activity, and keeping your page busy between posts.</p>
+        <h3><small>Add-on</small>Website</h3>
+        <span class="p">$199<small> / month</small></span>
+        <p>Custom designed and built, hosted, with monthly updates. No big upfront cost. 12-month minimum.</p>
       </div>
       <div class="addon rv d1">
-        <h3><small>Add-on</small>Website</h3>
-        <span class="p">$349<small> / month</small></span>
-        <p>Custom designed and built, hosted, with monthly updates. No big upfront cost.</p>
-      </div>
-      <div class="addon rv d2">
         <h3><small>One-off</small>Single post</h3>
         <span class="p">$40<small> / post</small></span>
         <p>Need one post for a launch, event or special? Send the photo, we'll design it and write the caption.</p>
@@ -534,13 +556,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="faq" style="padding-top:0">
   <div class="wrap">
-    <p class="label rv"><b>06</b> Questions</p>
+    <p class="label rv"><b>07</b> Questions</p>
     <h2 class="rv">Good <span class="it">questions.</span></h2>
     <div class="faq">
       <details class="rv"><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design, captions and scheduling.</p></details>
       <details class="rv"><summary>Do I see posts before they go up?</summary><p>Always. Nothing goes live without your OK.</p></details>
       <details class="rv"><summary>Do you need to come out to my business?</summary><p>No. Everything is done remotely, so there's no time out of your day.</p></details>
-      <details class="rv"><summary>Which platforms do you post to?</summary><p>Facebook and Instagram, posted together so both stay active.</p></details>
+      <details class="rv"><summary>Do you post it for me?</summary><p>Yes. Once you OK it, we post it to Facebook and Instagram for you. You never have to touch it.</p></details>
       <details class="rv"><summary>What's the free mock-up week?</summary><p>Send us a handful of photos and we'll design a full week of posts for your page. You see exactly what you'd get before paying anything.</p></details>
     </div>
   </div>
@@ -555,7 +577,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <section id="contact">
   <div class="wrap contact-grid">
     <div>
-      <p class="label rv"><b>07</b> Contact</p>
+      <p class="label rv"><b>08</b> Contact</p>
       <h2 class="rv">Let's build <span class="it">yours.</span></h2>
       <p class="lead rv">Call, text or DM. We usually get back to you the same day.</p>
     </div>
@@ -578,7 +600,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <span>Prez Digital &middot; Newcastle, NSW</span>
       <span>ABN 58 142 194 381</span>
     </div>
-    <div class="bl-line"></div><img class="biglogo" src="img/logo-white-lg.png" alt="Prez Digital" width="1400" height="273" loading="lazy">
+    <div class="bl-line"></div><img class="biglogo" src="img/logo-white-lg.png" alt="Prez Digital" width="1400" height="273">
   </div>
 </footer>
 <div class="sticky" id="sticky"><a class="btn solid" href="#free">Get a free mock-up week <span class="arrow">→</span></a></div>
