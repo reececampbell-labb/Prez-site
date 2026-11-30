@@ -228,12 +228,25 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .rev{padding:32px;border:1px solid var(--line);border-radius:22px;background:var(--card);display:flex;flex-direction:column;gap:22px}
 .rev .stars{color:var(--blue-2);letter-spacing:4px;font-size:15px}
 .rev.partner .stars{letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700}
-.rev blockquote{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.01em;flex:1}
+.rev blockquote{font-size:17px;line-height:1.6;color:#d9d6cf;flex:1}
+.rev blockquote mark{background:none;color:var(--text);font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:1.25em;box-shadow:inset 0 -.35em 0 rgba(36,164,204,.35)}
+.rev.big blockquote{font-size:19px}
+.rev-col{display:grid;gap:12px}
 .rev.partner blockquote{font-family:"Archivo",sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#cfccc5}
 .rev figcaption{display:flex;flex-direction:column;gap:2px;padding-top:18px;border-top:1px solid var(--line)}
 .rev figcaption b{font-weight:800}
 .rev figcaption span{color:var(--mute);font-size:14px}
-@media (min-width:760px){.revs{grid-template-columns:1.3fr 1fr}}
+@media (min-width:760px){.revs{grid-template-columns:1.25fr 1fr;align-items:stretch}}
+
+.meet{display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+.meet-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1f6f8b,#0f2a35 55%,#0b0c0e);border:1px solid var(--line);display:grid;place-items:center}
+.meet-photo img{width:34%;border-radius:50%;box-shadow:0 0 60px rgba(36,164,204,.5)}
+.meet-photo span{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.mp-bars{position:absolute;top:34px;left:0;right:0;display:grid;gap:10px}
+.mp-bars i{display:block;height:10px;border-radius:0 10px 10px 0;width:56%;background:linear-gradient(90deg,var(--blue),rgba(92,200,234,.2))}
+.mp-bars i:nth-child(2){width:40%;margin-left:44%;border-radius:10px;background:linear-gradient(90deg,rgba(150,155,170,.5),transparent)}
+.meet-text .lead{margin-top:18px}
+@media (min-width:760px){.meet{grid-template-columns:.85fr 1.15fr;gap:72px}}
 
 /* plans */
 .plans{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
@@ -253,7 +266,9 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .plan.hot{background:linear-gradient(160deg,#1b5c72 0%,#123a48 40%,#0f1418 100%);border-color:rgba(92,200,234,.4);position:relative}
 .plan.hot .pn{color:var(--blue-2)}
 .plan.hot .flag{position:absolute;top:24px;right:24px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--text);color:var(--ink)}
-.addons{margin-top:12px;display:grid;gap:12px;grid-template-columns:1fr}
+.terms{margin-top:18px;color:var(--mute);font-size:15px}
+.terms b{color:var(--text)}
+.addons{margin-top:18px;display:grid;gap:12px;grid-template-columns:1fr}
 .addon{border:1px dashed rgba(255,255,255,.18);border-radius:22px;padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
 .addon h3{font-size:20px;font-weight:800}
 .addon h3 small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:4px}
@@ -434,9 +449,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <article class="cell web rv d1">
         <div><span class="n">04</span>
         <h3>Websites</h3>
-        <p>Designed, built, hosted and looked after every month. Here's a sample we designed for a florist.</p>
+        <p>Designed, built, hosted and looked after every month. Here's a sample we designed for a café.</p>
         </div>
-        <div class="mock browser" aria-hidden="true"><div class="bar"><b></b><b></b><b></b><span>yourbusiness.com.au</span></div><img src="img/sample-site.jpg" alt="" width="960" height="600"></div>
+        <div class="mock browser" aria-hidden="true"><div class="bar"><b></b><b></b><b></b><span>yourbusiness.com.au</span></div><img src="img/sample-site-v2.jpg" alt="" width="960" height="600"></div>
       </article>
       <article class="cell rv">
         <span class="n">05</span>
@@ -492,23 +507,48 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <p class="label rv"><b>05</b> Reviews</p>
     <h2 class="rv">Don't take <span class="it">our word.</span></h2>
     <div class="revs">
-      <figure class="rev rv">
+      <figure class="rev big rv">
         <div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>"Landed a client off ten emails."</blockquote>
-        <figcaption><b>Eden Campbell</b><span>Vista Property Visuals</span></figcaption>
+        <blockquote>"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
+        <figcaption><b>Eden</b><span>Vista Property Visuals</span></figcaption>
       </figure>
-      <figure class="rev partner rv d1">
-        <div class="stars" aria-hidden="true">Partner</div>
-        <blockquote>Official social media partner of Singleton Greyhounds RLFC for the 2027 season.</blockquote>
-        <figcaption><b>Singleton Greyhounds</b><span>Rugby league club</span></figcaption>
-      </figure>
+      <div class="rev-col">
+        <figure class="rev rv d1">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"Big thanks to Reece and Micaiah for getting my socials and content up to scratch. They started work and <mark>within 6 days I've already had potential clients reaching out</mark> through the new page they set up. Couldn't be happier with the result."</blockquote>
+          <figcaption><b>James</b><span>TAF Carpentry &amp; Joinery</span></figcaption>
+        </figure>
+        <figure class="rev partner rv d2">
+          <div class="stars" aria-hidden="true">Partner</div>
+          <blockquote>Official social media partner of Singleton Greyhounds RLFC for the 2027 season.</blockquote>
+          <figcaption><b>Singleton Greyhounds</b><span>Rugby league club</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="meet">
+  <div class="wrap meet">
+    <div class="meet-photo rv" aria-label="Photo of Reece coming soon">
+      <div class="mp-bars"><i></i><i></i></div>
+      <img src="img/mark.png" alt="" width="240" height="240">
+      <span>Photo coming soon</span>
+    </div>
+    <div class="meet-text">
+      <p class="label rv"><b>06</b> Meet me</p>
+      <h2 class="rv">G'day, I'm <span class="it">Reece.</span></h2>
+      <p class="lead rv">I'm a Newcastle local and I started Prez Digital because good businesses kept getting overlooked for one reason: their page didn't show how good they actually are.</p>
+      <p class="lead rv">I work behind a bar too, so I know how busy a week gets and how easily socials slide. That's why it's built so you send the photos and I handle the rest.</p>
+      <p class="lead rv">When you message Prez, you're talking to me. Not a call centre, not a junior.</p>
+      <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
 
 <section id="advice">
   <div class="wrap">
-    <p class="label rv"><b>06</b> Free advice</p>
+    <p class="label rv"><b>07</b> Free advice</p>
     <h2 class="rv">On the <span class="it">house.</span></h2>
     <p class="lead rv">Doing it yourself for now? Start here.</p>
     <div class="tips">
@@ -527,7 +567,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <section id="plans" style="position:relative;overflow:hidden">
   <div class="ring spin r" style="width:640px;height:640px;left:-320px;top:220px"></div>
   <div class="wrap">
-    <p class="label rv"><b>07</b> Plans</p>
+    <p class="label rv"><b>08</b> Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="plans">
       <div class="plan hot rv">
@@ -569,6 +609,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
         <a class="btn line" href="#contact">Let's talk</a>
       </div>
     </div>
+    <p class="terms rv">All plans are month to month after a <b>3-month minimum</b>. Cancel any time after that.</p>
     <div class="addons">
       <div class="addon rv">
         <h3><small>Add-on</small>Website</h3>
@@ -586,13 +627,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="faq" style="padding-top:0">
   <div class="wrap">
-    <p class="label rv"><b>08</b> Questions</p>
+    <p class="label rv"><b>09</b> Questions</p>
     <h2 class="rv">Good <span class="it">questions.</span></h2>
     <div class="faq">
       <details class="rv"><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design, captions and scheduling.</p></details>
       <details class="rv"><summary>Do I see posts before they go up?</summary><p>Always. Nothing goes live without your OK.</p></details>
       <details class="rv"><summary>Do you need to come out to my business?</summary><p>No. Everything is done remotely, so there's no time out of your day.</p></details>
       <details class="rv"><summary>Do you post it for me?</summary><p>Yes. Once you OK it, we post it to Facebook and Instagram for you. You never have to touch it.</p></details>
+      <details class="rv"><summary>Is there a lock-in contract?</summary><p>Plans have a 3-month minimum, then they're month to month. That's enough time to see real results.</p></details>
       <details class="rv"><summary>What's the free mock-up week?</summary><p>Send us a handful of photos and we'll design a full week of posts for your page. You see exactly what you'd get before paying anything.</p></details>
     </div>
   </div>
@@ -607,7 +649,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <section id="contact">
   <div class="wrap contact-grid">
     <div>
-      <p class="label rv"><b>09</b> Contact</p>
+      <p class="label rv"><b>10</b> Contact</p>
       <h2 class="rv">Let's build <span class="it">yours.</span></h2>
       <p class="lead rv">Call, text or DM. We usually get back to you the same day.</p>
     </div>
