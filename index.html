@@ -157,7 +157,7 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .phone .cap2 i{display:block;height:6px;border-radius:3px;background:#eee;margin-top:6px;width:70%}
 .phone .ig{display:flex;align-items:center;gap:8px;padding:32px 10px 8px;font-size:10px;font-weight:700;color:#111}
 .phone .ig .ring-ig{flex:none;width:30px;height:30px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block}
-.phone .ig .pfp{width:100%;height:100%;border-radius:50%;background:#1a1612;color:#faf7f2;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;letter-spacing:-.04em;border:2px solid #fff}
+.phone .ig .pfp{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .phone .ig .pfp em{font-style:normal;color:#e8a45c}
 .phone .ig span{display:flex;flex-direction:column;line-height:1.15}
 .phone .ig small{font-weight:400;font-size:8px;color:#666}
@@ -213,6 +213,18 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .cap{font-size:14px;color:#6b685f;margin-top:10px}
 
 .feed-h{margin-top:64px;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+.ba{margin-top:72px;display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
+.ba-txt h3{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ba-txt p{margin-top:16px;color:#6b685f;font-size:17px;line-height:1.55;max-width:26em}
+.ba-frame{position:relative;border-radius:28px;overflow:hidden;border:8px solid #16181d;box-shadow:0 30px 60px rgba(0,0,0,.18);aspect-ratio:3/5;user-select:none;touch-action:pan-y}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#24A4CC;pointer-events:none}
+.ba-line i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#24A4CC;color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba-tag{position:absolute;bottom:12px;background:rgba(22,24,29,.85);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+.ba-tag.l{left:12px}.ba-tag.r{right:12px;background:#24A4CC}
+.ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
+@media(max-width:760px){.ba{grid-template-columns:1fr;gap:24px}.ba-frame{max-width:340px;width:100%;margin:0 auto}}
 .feed-nav{display:flex;gap:8px}
 .fbtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:#fff;color:#16181d;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
 .fbtn:hover{background:#24A4CC;color:#fff;border-color:#24A4CC}
@@ -440,7 +452,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <div class="tags"><span>Posts</span><span>Stories</span><span>Captions</span><span>Scheduling</span></div>
         </div>
         <div class="phone" aria-hidden="true"><div class="scr">
-          <div class="ig"><i class="ring-ig"><i class="pfp">D<em>.</em></i></i><span>daybreakcoffee<small>Newcastle, NSW</small></span><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          <div class="ig"><i class="ring-ig"><img class="pfp" src="img/pfp-daybreak.png" alt="" width="200" height="200"></i><span>daybreakcoffee<small>Newcastle, NSW</small></span><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
           <img src="img/post-coffee.jpg" alt="" width="720" height="900">
           <div class="acts">
             <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
@@ -494,6 +506,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <figure class="rv"><div class="shot"><img src="img/post-barber.jpg" alt="Sample barber post" width="720" height="900"></div><figcaption class="cap">Barber, weekend bookings</figcaption></figure>
       <figure class="rv d1"><div class="shot"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></div><figcaption class="cap">Gym, challenge launch</figcaption></figure>
       <figure class="rv d2"><div class="shot"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></div><figcaption class="cap">Florist, delivery promo</figcaption></figure>
+    </div>
+    <div class="ba rv">
+      <div class="ba-txt"><h3>Before <span class="it">&amp; after.</span></h3><p>A sample makeover for a local barber. Same shop, same chairs. One looks closed, the other looks booked out. Drag to compare.</p></div>
+      <div class="ba-frame" id="ba" style="--x:50%">
+        <img src="img/ba-after.jpg" alt="Barber Instagram profile after: consistent branded grid, clear bio and booking link" width="720" height="1200">
+        <div class="ba-before"><img src="img/ba-before.jpg" alt="Barber Instagram profile before: messy, dark and inconsistent posts" width="720" height="1200"></div>
+        <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+        <div class="ba-line"><i>&harr;</i></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+      </div>
     </div>
     <h3 class="feed-h rv">From our own feed <span class="feed-nav"><button type="button" class="fbtn" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" class="fbtn" data-dir="1" aria-label="Next">&rarr;</button></span></h3>
     <div class="feed rv">
@@ -726,5 +748,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 })();
 </script>
 <script>(function(){var f=document.querySelector('.feed');if(!f)return;var b=document.querySelectorAll('.fbtn');function u(){var m=f.scrollWidth-f.clientWidth;b[0].disabled=f.scrollLeft<4;b[1].disabled=f.scrollLeft>m-4;document.querySelector('.feed-nav').style.display=m>4?'':'none'}b.forEach(function(x){x.addEventListener('click',function(){f.scrollBy({left:x.dataset.dir*f.clientWidth*.8,behavior:'smooth'})})});f.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})();</script>
+<script>(function(){var f=document.getElementById('ba');if(!f)return;var r=f.querySelector('input');function u(){f.style.setProperty('--x',r.value+'%')}r.addEventListener('input',u);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();var t=0,s=performance.now();(function a(n){t=(n-s)/1400;if(t<1&&r.dataset.touched!=='1'){r.value=50+30*Math.sin(t*Math.PI*2)*(1-t);u();requestAnimationFrame(a)}else if(r.dataset.touched!=='1'){r.value=50;u()}})(s)}},{threshold:.6});o.observe(f)}
+r.addEventListener('pointerdown',function(){r.dataset.touched='1'})})();</script>
 </body>
 </html>
