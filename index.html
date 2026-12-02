@@ -17,42 +17,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--ink:#141414;--mute:#58554e;--line:#d8d4c9;--blue:#1b8db2;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Archivo,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em}
-h1{font-size:clamp(38px,9vw,68px)}
-h2{font-size:clamp(30px,6vw,44px);margin-bottom:18px}
-h3{font-size:21px;letter-spacing:-.01em}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h1,h2,h3,.btn,.logo,.amt,.nav ul a,summary,.ways a,.ba-tag,.plan .tag{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(46px,12vw,92px)}
+h2{font-size:clamp(36px,8vw,56px);margin-bottom:16px}
+h3{font-size:25px}
 p+p{margin-top:14px}
 .lead{font-size:19px;color:var(--mute);max-width:600px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 24px;border-radius:4px;font-size:16px}
-.btn.line{background:none;color:var(--ink);border:2px solid var(--ink);padding:13px 22px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:0;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.btn.line{background:none;color:var(--ink);border:2px solid var(--ink);padding:10px 20px}
 .btn:hover{background:#333}.btn.line:hover{background:var(--ink);color:#fff}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 /* nav */
 .nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo{font-weight:700;font-size:26px;text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
 .nav ul{display:none;list-style:none;gap:26px}
-.nav ul a{text-decoration:none;font-size:15px;color:var(--mute)}
+.nav ul a{text-decoration:none;font-size:19px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .nav ul a:hover{color:var(--ink)}
-.nav .btn{padding:9px 16px;font-size:15px}
+.nav .btn{padding:7px 14px;font-size:18px}
 /* hero */
-.hero{padding:40px 0 56px;border:0}
+.hero{padding:28px 0 44px;border:0}
 .hero .wrap{display:grid;gap:32px}
 .hero p.lead{margin-top:20px}
 .hero img{border-radius:4px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
 /* two col */
 .two{display:grid;gap:28px}
+.two .ba-frame{width:100%;max-width:360px}
 .two img{border-radius:4px;width:100%}
 /* why */
 .three{display:grid;gap:28px;margin-top:32px}
@@ -71,24 +73,24 @@ p+p{margin-top:14px}
 /* reviews */
 .rev{display:grid;gap:36px;margin-top:28px}
 .rev blockquote{font-size:19px;line-height:1.5;border-left:3px solid var(--ink);padding-left:18px}
-.rev b{background:#e6f2f6;font-weight:600}
+.rev b{font-weight:600}
 .rev cite{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:12px}
 .rev cite strong{color:var(--ink)}
 .partner{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
 .partner strong{color:var(--ink)}
 /* how */
 .steps{list-style:none;display:grid;gap:26px;margin-top:28px}
-.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px}
-.steps span{font-weight:800;font-size:24px;line-height:1.1}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.steps span{font-weight:700;font-size:36px;line-height:1;font-family:'Barlow Condensed',sans-serif}
 .steps p{color:var(--mute);margin-top:4px}
 /* plans */
 .plans{display:grid;gap:18px;margin-top:28px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px}
 .plan.main{border:2px solid var(--ink)}
-.plan .tag{font-size:14px;font-weight:700;color:var(--blue)}
+.plan .tag{font-size:18px;font-weight:600;color:var(--mute);text-transform:uppercase}
 .plan h3{font-size:24px;margin-top:2px}
-.amt{font-size:42px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
-.amt small{font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0}
+.amt{font-size:56px;font-weight:700;line-height:1;margin:8px 0 4px}
+.amt small{font-size:22px;font-weight:600;color:var(--mute)}
 .plan .for{color:var(--mute);font-size:16px;margin-bottom:16px}
 .plan ul{list-style:none;margin-bottom:22px}
 .plan li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
@@ -97,7 +99,7 @@ p+p{margin-top:14px}
 .adds{display:grid;gap:18px;margin-top:28px}
 .add{border-top:2px solid var(--ink);padding-top:14px}
 .add p{color:var(--mute);font-size:16px;margin-top:6px}
-.add .p{font-weight:800;font-size:24px}
+.add .p{font-weight:700;font-size:38px;font-family:'Barlow Condensed',sans-serif}
 .add .p small{font-size:15px;font-weight:500;color:var(--mute)}
 /* free */
 .free{background:var(--ink);color:#fff;border:0}
@@ -107,7 +109,7 @@ p+p{margin-top:14px}
 /* faq */
 details{border-top:1px solid var(--line);padding:18px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary{font-weight:700;font-size:24px;cursor:pointer;list-style:none;text-transform:uppercase;letter-spacing:.01em}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;font-weight:400}
 details[open] summary::after{content:"\2212"}
@@ -118,8 +120,8 @@ details p{color:var(--mute);margin-top:10px;max-width:640px}
 .tips p{color:var(--mute);font-size:16px}
 /* contact */
 .ways{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
-.ways a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:20px}
-.ways span{font-weight:400;color:var(--mute);font-size:16px}
+.ways a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:30px}
+.ways span{font-weight:400;color:var(--mute);font-size:17px;font-family:'Source Serif 4',Georgia,serif;align-self:center}
 .ways a:hover{color:var(--blue)}
 footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color:var(--mute)}
 .verse{font-size:18px;color:var(--ink);margin-bottom:22px}
@@ -127,16 +129,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(min-width:760px){
   body{font-size:18px}
-  section{padding:88px 0}
+  section{padding:60px 0}
   .nav ul{display:flex}
-  .hero{padding:64px 0 80px}
+  .hero{padding:44px 0 56px}
   .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}
   .two{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-  .two.flip{grid-template-columns:1.2fr .8fr}
+  .two.flip{grid-template-columns:1fr 360px}
   .three{grid-template-columns:repeat(3,1fr);gap:36px}
   .ba{grid-template-columns:1fr 360px;align-items:center;gap:56px}
   .rev{grid-template-columns:1fr 1fr;gap:48px}
-  .plans{grid-template-columns:repeat(3,1fr);align-items:start}
+  .plans{grid-template-columns:1fr 1fr;align-items:start}
   .adds{grid-template-columns:1fr 1fr;gap:36px}
   .tips{grid-template-columns:repeat(3,1fr);gap:30px 36px}
 }
@@ -160,40 +162,24 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color
   <img src="img/reece-phone.jpg" alt="Reece checking a business page on his phone with a coffee" width="1450" height="2576" fetchpriority="high">
 </div></header>
 
-<section id="why"><div class="wrap">
-  <h2>Your customers look you up first.</h2>
-  <p class="lead">Before anyone calls, books or walks in, they check your page. If it hasn't posted in weeks, they wonder if you're still open.</p>
-  <div class="three">
-    <div><h3>Quiet looks closed.</h3><p>A page that goes silent for a month tells people to go somewhere else.</p></div>
-    <div><h3>Seen means chosen.</h3><p>The business that shows up every week is the one people remember when they need it.</p></div>
-    <div><h3>Your own photos win.</h3><p>Real photos of your work and your place beat stock every time. I make them look sharp.</p></div>
+<section id="work"><div class="wrap two flip">
+  <div>
+    <h2>Look at it like a customer would.</h2>
+    <p class="lead">Before someone rings you or walks in, they look at your Facebook and Instagram. If you haven't posted in a month, they figure you've shut and go to the next business.</p>
+    <p class="lead">That's the job. You send me photos of your work, your shop, your team, whatever's on. I turn them into posts and stories that look sharp, write the captions the way you'd say it, and plan the month so there's always something going up. I also build websites.</p>
+    <p class="lead">Here's a sample makeover I did for a local barber. Same shop, same chairs. Drag the line.</p>
   </div>
-</div></section>
-
-<section id="work"><div class="wrap">
-  <h2>What I do.</h2>
-  <div class="three">
-    <div><h3>Posts and stories</h3><p>Made from your photos, with captions written for you. No templates every other business is using.</p></div>
-    <div><h3>Content plan</h3><p>A plan for the month so every post has a reason to be there.</p></div>
-    <div><h3>Websites</h3><p>Designed, built, hosted and looked after every month.</p></div>
-  </div>
-  <div class="ba" style="margin-top:56px">
-    <div>
-      <h3>Before and after</h3>
-      <p class="lead" style="font-size:18px;margin-top:8px">A sample makeover for a local barber. Same shop, same chairs. The difference is a real brand, posts with a reason to book, and a page that looks open. Drag to compare.</p>
-    </div>
-    <div class="ba-frame" id="ba">
-      <img src="img/ba-after-v4.jpg" alt="Barber Instagram profile after: branded posts, logo, highlight covers, clear bio and booking link" width="720" height="1200" loading="lazy">
-      <div class="ba-before"><img src="img/ba-before-v3.jpg" alt="Barber Instagram profile before: mismatched templates, notices and unedited photos" width="720" height="1200" loading="lazy"></div>
-      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-      <div class="ba-line"><i>&harr;</i></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-    </div>
+  <div class="ba-frame" id="ba">
+    <img src="img/ba-after-v4.jpg" alt="Barber Instagram profile after: branded posts, logo, highlight covers, clear bio and booking link" width="720" height="1200" loading="lazy">
+    <div class="ba-before"><img src="img/ba-before-v3.jpg" alt="Barber Instagram profile before: mismatched templates, notices and unedited photos" width="720" height="1200" loading="lazy"></div>
+    <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+    <div class="ba-line"><i>&harr;</i></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
   </div>
 </div></section>
 
 <section id="reviews"><div class="wrap">
-  <h2>What clients say.</h2>
+  <h2>What clients say</h2>
   <div class="rev">
     <blockquote>
       "Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <b>I landed a client off ten emails</b>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."
@@ -231,11 +217,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color
 </div></section>
 
 <section id="plans"><div class="wrap">
-  <h2>Plans.</h2>
-  <p class="lead">Pick the pace. Both are month to month after a 3-month minimum.</p>
+  <h2>Plans</h2>
   <div class="plans">
     <div class="plan main">
-      <p class="tag">Most popular</p>
       <h3>Full Media</h3>
       <div class="amt">$990<small> / month</small></div>
       <p class="for">For businesses that want to be everywhere.</p>
@@ -261,20 +245,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color
       </ul>
       <a class="btn line" href="#free">Start with a free week</a>
     </div>
-    <div class="plan">
-      <h3>Custom</h3>
-      <div class="amt">Your call</div>
-      <p class="for">Built around what your business actually needs.</p>
-      <ul>
-        <li>Mix and match any service</li>
-        <li>Content planning and marketing</li>
-        <li>Launches, events and campaigns</li>
-        <li>Priced to fit</li>
-      </ul>
-      <a class="btn line" href="#contact">Let's talk</a>
-    </div>
   </div>
-  <p class="fine"><strong>3-month minimum</strong> on all plans, then month to month. Cancel any time after that.</p>
+  <p class="fine"><strong>3-month minimum</strong> on both plans, then month to month. Cancel any time after that. Need something different, like a launch, an event or a campaign? <a href="#contact">Tell me what you need</a> and I'll price it to fit.</p>
   <div class="adds">
     <div class="add"><h3>Website add-on</h3><div class="p">$199<small> / month</small></div><p>Custom designed and built, hosted, with monthly updates. No big upfront cost. 3-month minimum. If you cancel, the domain stays yours and the site comes down.</p></div>
     <div class="add"><h3>Single post</h3><div class="p">$40<small> / post</small></div><p>Need one post for a launch, event or special? Send the photo, I'll design it and write the caption.</p></div>
@@ -298,17 +270,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;font-size:15px;color
 </div></section>
 
 <section id="advice"><div class="wrap">
-  <h2>Free advice.</h2>
-  <p class="lead">Doing it yourself for now? Start here.</p>
-  <div class="tips">
-    <div><h3>Post your real work.</h3><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
-    <div><h3>Consistent beats constant.</h3><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
-    <div><h3>Win the first second.</h3><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
-    <div><h3>Fix your bio.</h3><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
-    <div><h3>Reply to everyone.</h3><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
-    <div><h3>End with an ask.</h3><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
+  <h2>Doing it yourself for now?</h2>
+  <div class="two flip" style="align-items:start">
+    <div>
+      <p class="lead">Post your real work. Your own photos beat stock every time, because people want to see you, your place and what you actually do.</p>
+      <p class="lead">Three decent posts a week, every week, does more than ten in a burst and then nothing for a month. Lead with your best photo and keep the first line short.</p>
+      <p class="lead">Check your bio says what you do, where you are and how to book. Reply to every comment and message within a day. And end each post by telling people what to do next, whether that's call, book or message.</p>
+      <p class="lead">More on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a>.</p>
+    </div>
+    <img src="img/reece-car.jpg" alt="Reece in the car with a coffee" width="1206" height="2114" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;max-width:360px;width:100%">
   </div>
-  <p class="fine" style="margin-top:28px">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener"><strong>@prez.digital</strong></a></p>
 </div></section>
 
 <section id="contact"><div class="wrap">
