@@ -6,154 +6,166 @@
 <title>Prez Digital | Social media for Newcastle businesses</title>
 <link rel="canonical" href="https://prez.digital/">
 <meta name="description" content="Prez Digital is a Newcastle, NSW social media and content studio. Posts, stories, content plans and websites for local businesses across Newcastle and the Hunter.">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#24A4CC">
 <meta property="og:title" content="Prez Digital | Social media for Newcastle businesses">
-<meta property="og:description" content="Social media, content planning, marketing and websites. Send photos from your phone. I turn them into posts, stories and captions.">
+<meta property="og:description" content="Social media, content planning, marketing and websites. You send the photos, we build the presence.">
 <meta property="og:image" content="https://prez.digital/img/reece-meet.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4ef;--ink:#202125;--mute:#58554e;--line:#d8d4c9;--blue:#24A4CC;--char:#202125;--card:#fff}
+:root{--blue:#24A4CC;--char:#202125;--paper:#f3f1ec;--white:#fff;--mute:#5a5852;--line:#d9d5ca}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--char);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:44px 0;border-top:1px solid var(--line)}
-h1,h2,h3,.btn,.logo,.amt,.nav ul a,summary,.ways a,.ba-tag,.plan .tag{font-family:Archivo,'Arial Black',sans-serif}
-h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.04;letter-spacing:-.025em}
-h1{font-size:clamp(40px,10.5vw,76px)}
-h2{font-size:clamp(32px,7vw,50px);margin-bottom:16px}
-h2::before{content:'';display:block;width:56px;height:6px;background:var(--blue);margin-bottom:16px}
-h3{font-size:22px}
-p+p{margin-top:14px}
-.lead{font-size:19px;color:var(--mute);max-width:600px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:0;font-size:17px;letter-spacing:-.005em;font-stretch:105%}
-.btn.line{background:none;color:var(--ink);border:2px solid var(--ink);padding:10px 20px}
-.btn.blue{background:var(--blue);color:var(--char)}.btn.blue:hover{background:#1e8fb3}
-.btn:hover{background:#333}.btn.line:hover{background:var(--ink);color:#fff}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{font-weight:800;font-stretch:115%;line-height:1.02;letter-spacing:-.03em}
+h1{font-size:clamp(46px,13vw,104px)}
+h2{font-size:clamp(32px,8vw,56px);margin-bottom:18px}
+h3{font-size:21px;letter-spacing:-.015em;line-height:1.1}
+p+p{margin-top:12px}
+.lead{font-size:19px;max-width:600px}
+.btn{display:inline-block;background:var(--char);color:#fff;text-decoration:none;font-weight:700;padding:15px 24px;border-radius:2px;font-size:16px}
+.btn:hover{opacity:.88}
+.btn.line{background:none;color:inherit;border:2px solid currentColor;padding:13px 22px}
+.btn.blue{background:var(--blue);color:var(--char)}
+.btn.white{background:#fff;color:var(--char)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--char);outline-offset:3px}
+.on-dark a:focus-visible,.on-blue a:focus-visible{outline-color:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.num{font-weight:800;font-stretch:115%;font-size:15px;color:var(--blue)}
+/* colour blocks */
+.on-blue{background:var(--blue);color:var(--char)}
+.on-blue h1,.on-blue h2{color:#fff}
+.on-dark{background:var(--char);color:#fff}
+.on-dark .mute{color:#c4c2ba}
 /* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:700;font-size:0;line-height:0;text-decoration:none}
-.logo img{width:170px;height:auto}
-.nav ul{display:none;list-style:none;gap:26px}
-.nav ul a{text-decoration:none;font-size:16px;color:var(--mute);font-weight:600}
-.nav ul a:hover{color:var(--ink)}
-.nav .btn{padding:8px 14px;font-size:15px}
+.nav{background:var(--char);position:sticky;top:0;z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav .logo img{width:150px}
+.nav ul{display:none;list-style:none;gap:24px}
+.nav ul a{color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.nav ul a:hover{color:var(--blue)}
+.nav .btn{padding:9px 16px;font-size:15px;background:var(--blue);color:var(--char)}
 /* hero */
-.hero{padding:36px 0 0;border:0;background:var(--blue);color:var(--char)}
-.hero h1{color:#fff}
-.hero .lead{color:var(--char)}
-.hero .btn{background:var(--char);color:#fff}
-.hero .btn.line{background:none;color:var(--char);border-color:var(--char)}
-.hero .btn.line:hover{background:var(--char);color:#fff}
-.bars{margin-top:44px}.bars i{display:block;height:7px;background:var(--char);margin-top:7px}.bars i:nth-child(1){margin-top:0;width:100%}.bars i:nth-child(2){width:66%;opacity:.55}.bars i:nth-child(3){width:33%;opacity:.25}
-.hero .wrap{display:grid;gap:32px}
-.hero p.lead{margin-top:20px}
-.hero img{border-radius:4px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
-/* two col */
-.two{display:grid;gap:28px}
-.two .ba-frame{width:100%;max-width:360px}
-.two img{border-radius:4px;width:100%}
+.hero{padding:44px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:30px}
+.hero p.lead{margin-top:22px;color:var(--char)}
+.hero img.ph{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%}
+.bars{margin-top:48px;padding-bottom:0}
+.bars i{display:block;height:9px;background:var(--char);margin-top:8px}
+.bars i:nth-child(1){margin-top:0;width:100%}
+.bars i:nth-child(2){width:70%;opacity:.55}
+.bars i:nth-child(3){width:40%;opacity:.28}
+.bars-end{height:9px}
 /* why */
-.three{display:grid;gap:28px;margin-top:32px}
-.three h3{margin-bottom:6px}
-.three p{color:var(--mute)}
-/* ba */
-.ba{display:grid;gap:28px;margin-top:8px}
-.ba-frame{position:relative;max-width:360px;aspect-ratio:3/5;overflow:hidden;border-radius:4px;background:#111;--x:50%;touch-action:pan-y}
-.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why{display:grid;gap:26px;margin-top:30px}
+.why b{display:block;font-size:20px;font-weight:800;font-stretch:112%;letter-spacing:-.015em;margin-bottom:4px}
+.why p{color:var(--mute)}
+/* services */
+.svc{display:grid;gap:0;margin-top:28px;border-top:1px solid #4a4b50}
+.svc article{padding:22px 0;border-bottom:1px solid #4a4b50}
+.svc h3{margin:6px 0 8px;color:#fff}
+.svc p{color:#c4c2ba;max-width:420px}
+.svc img{margin-top:16px;max-width:420px;width:100%}
+/* work */
+.shots{display:grid;gap:18px;margin-top:26px}
+.shots figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.shots figcaption{margin-top:8px;font-size:15px;color:var(--mute)}
+.ba{display:grid;gap:26px;margin-top:56px}
+.ba-frame{position:relative;width:100%;max-width:360px;aspect-ratio:3/5;overflow:hidden;background:#111;--x:50%;touch-action:pan-y}
+.ba-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba-tag{position:absolute;top:10px;background:var(--blue);color:var(--char);font-size:13px;font-weight:700;padding:3px 8px;border-radius:3px}
+.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-tag{position:absolute;top:10px;background:var(--blue);color:var(--char);font-size:13px;font-weight:700;padding:3px 9px}
 .ba-tag.l{left:10px}.ba-tag.r{right:10px}
-.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.ba-line i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:#fff;transform:translateX(-1.5px);pointer-events:none}
+.ba-line i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--char);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal}
 .ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 /* reviews */
-.rev{display:grid;gap:36px;margin-top:28px}
-.rev blockquote{font-size:19px;line-height:1.5;border-left:3px solid var(--ink);padding-left:18px}
-.rev b{font-weight:600}
-.rev cite{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:12px}
-.rev cite strong{color:var(--ink)}
-.partner{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
-.partner strong{color:var(--ink)}
+.rev{display:grid;gap:18px;margin-top:26px}
+.rev blockquote{background:#fff;color:var(--char);padding:26px;font-size:18px;line-height:1.5}
+.rev b{font-weight:700}
+.rev cite{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:14px}
+.rev cite strong{color:var(--char)}
+.partner{margin-top:26px;font-weight:600}
+/* two col */
+.two{display:grid;gap:30px}
+.two img{width:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-weight:600;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--blue);margin-right:8px}
 /* how */
-.steps{list-style:none;display:grid;gap:26px;margin-top:28px}
-.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px}
-.steps span{font-weight:700;font-size:36px;line-height:1;font-family:Archivo,sans-serif}
-.steps p{color:var(--mute);margin-top:4px}
+.steps{list-style:none;display:grid;gap:24px;margin-top:26px}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px}
+.steps span{font-weight:800;font-stretch:115%;font-size:44px;line-height:.95;color:var(--blue)}
+.steps p{color:#c4c2ba;margin-top:4px}
+.steps h3{color:#fff}
 /* plans */
-.plans{display:grid;gap:18px;margin-top:28px}
-.plan{background:var(--card);border:2px solid var(--ink);border-radius:0;padding:26px}
-.plan.main{background:var(--blue);border-color:var(--blue);color:var(--char)}
-.plan.main .for,.plan.main .amt small{color:var(--char)}
-.plan.main li{border-color:rgba(32,33,37,.3)}
-.plan.main .btn{background:var(--char);color:#fff}
-.plan .tag{font-size:18px;font-weight:600;color:var(--mute);text-transform:uppercase}
-.plan h3{font-size:24px;margin-top:2px}
-.amt{font-size:56px;font-weight:700;line-height:1;margin:8px 0 4px}
-.amt small{font-size:22px;font-weight:600;color:var(--mute)}
-.plan .for{color:var(--mute);font-size:16px;margin-bottom:16px}
+.plans{display:grid;gap:18px;margin-top:26px}
+.plan{background:#fff;border:2px solid var(--char);padding:26px}
+.plan.main{background:var(--blue);border-color:var(--blue)}
+.plan h3{font-size:24px}
+.amt{font-weight:800;font-stretch:115%;font-size:56px;letter-spacing:-.04em;line-height:1;margin:10px 0 4px}
+.amt small{font-size:17px;font-weight:600;letter-spacing:0;font-stretch:100%}
+.plan .for{font-size:16px;margin-bottom:16px}
 .plan ul{list-style:none;margin-bottom:22px}
-.plan li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.plan li{padding:9px 0;border-top:1px solid rgba(32,33,37,.25);font-size:16px}
+.plan .btn.line{border-color:var(--char);color:var(--char)}
 .fine{margin-top:20px;font-size:15px;color:var(--mute)}
-.fine strong{color:var(--ink)}
-.adds{display:grid;gap:18px;margin-top:28px}
-.add{border-top:2px solid var(--ink);padding-top:14px}
+.fine strong{color:var(--char)}
+.adds{display:grid;gap:18px;margin-top:26px}
+.add{border-top:4px solid var(--char);padding-top:14px}
+.add .p{font-weight:800;font-stretch:115%;font-size:34px;letter-spacing:-.03em}
+.add .p small{font-size:15px;font-weight:600;letter-spacing:0;font-stretch:100%;color:var(--mute)}
 .add p{color:var(--mute);font-size:16px;margin-top:6px}
-.add .p{font-weight:700;font-size:38px;font-family:Archivo,sans-serif}
-.add .p small{font-size:15px;font-weight:500;color:var(--mute)}
 /* free */
-.free{background:var(--char);color:#fff;border:0}
-.free h2::before{background:var(--blue)}
-.free p{color:#d4d1c8;max-width:600px}
-.free .btn{background:var(--blue);color:var(--char);margin-top:26px}
-.free .btn:hover{background:#4fbad9}
+.free h2{margin-bottom:12px}
+.free p{max-width:600px;font-size:19px}
+.free .btn{margin-top:26px}
 /* faq */
 details{border-top:1px solid var(--line);padding:18px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-weight:700;font-size:24px;cursor:pointer;list-style:none;text-transform:uppercase;letter-spacing:.01em}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;font-weight:400}
+summary::after{content:"+";float:right;font-size:24px;line-height:1}
 details[open] summary::after{content:"\2212"}
 details p{color:var(--mute);margin-top:10px;max-width:640px}
 /* tips */
-.tips{display:grid;gap:22px;margin-top:28px}
-.tips h3{font-size:19px;margin-bottom:4px}
+.tips{display:grid;gap:22px;margin-top:26px}
+.tips h3{margin:4px 0 4px}
 .tips p{color:var(--mute);font-size:16px}
 /* contact */
-.ways{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
-.ways a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:30px}
-.ways span{font-weight:400;color:var(--mute);font-size:17px;font-family:'Source Serif 4',Georgia,serif;align-self:center}
+.ways{display:grid;margin-top:24px;border-top:1px solid #4a4b50}
+.ways a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #4a4b50;text-decoration:none;font-weight:800;font-stretch:112%;font-size:clamp(20px,5vw,30px);letter-spacing:-.02em;color:#fff}
+.ways span{font-weight:400;font-stretch:100%;letter-spacing:0;font-size:15px;color:#c4c2ba;align-self:center}
 .ways a:hover{color:var(--blue)}
-.rev blockquote{border-left-color:var(--blue);border-left-width:6px}
-footer{background:var(--char);border-top:8px solid var(--blue);padding:40px 0 56px;font-size:15px;color:#c9c7bf}
-footer .biglogo{width:100%;max-width:560px;margin:0 0 28px}
-.verse{font-size:18px;color:#fff;margin-bottom:22px}
-.verse cite{display:block;font-style:normal;font-size:14px;color:#c9c7bf;margin-top:2px}
+footer{background:var(--char);border-top:9px solid var(--blue);color:#c4c2ba;font-size:15px;padding:36px 0 52px}
+footer .biglogo{width:100%;max-width:520px;margin-bottom:26px}
+.verse{color:#fff;font-size:18px;margin-bottom:20px}
+.verse cite{display:block;font-style:normal;font-size:14px;color:#c4c2ba}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(min-width:760px){
   body{font-size:18px}
-  section{padding:60px 0}
+  section{padding:88px 0}
   .nav ul{display:flex}
-  .hero{padding:52px 0 0}
-  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}
-  .two{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-  .two.flip{grid-template-columns:1fr 360px}
-  .three{grid-template-columns:repeat(3,1fr);gap:36px}
+  .hero{padding:64px 0 0}
+  .hero .wrap{grid-template-columns:1.2fr .8fr;align-items:end;gap:56px}
+  .hero .wrap>div{padding-bottom:12px}
+  .why{grid-template-columns:repeat(3,1fr);gap:36px}
+  .svc{grid-template-columns:1fr 1fr;column-gap:56px}
+  .svc .wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .shots{grid-template-columns:repeat(3,1fr)}
   .ba{grid-template-columns:1fr 360px;align-items:center;gap:56px}
-  .rev{grid-template-columns:1fr 1fr;gap:48px}
-  .plans{grid-template-columns:1fr 1fr;align-items:start}
+  .rev{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .two.flip{grid-template-columns:1.15fr .85fr}
+  .plans{grid-template-columns:repeat(3,1fr);align-items:start}
   .adds{grid-template-columns:1fr 1fr;gap:36px}
   .tips{grid-template-columns:repeat(3,1fr);gap:30px 36px}
 }
@@ -162,41 +174,71 @@ footer .biglogo{width:100%;max-width:560px;margin:0 0 28px}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Prez Digital","url":"https://prez.digital/","email":"admin@prez.digital","telephone":"+61415390241","areaServed":["Newcastle NSW","Hunter Region NSW","Lake Macquarie NSW"],"address":{"@type":"PostalAddress","addressLocality":"Newcastle","addressRegion":"NSW","addressCountry":"AU"},"sameAs":["https://www.instagram.com/prez.digital/"],"description":"Social media, content and websites for Newcastle and Hunter businesses."}</script>
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Prez Digital"><img src="img/logo-charcoal.png" alt="Prez Digital" width="800" height="156"></a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#plans">Plans</a></li><li><a href="#advice">Free advice</a></li><li><a href="#contact">Contact</a></li></ul>
+<nav class="nav on-dark"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Prez Digital home"><img src="img/logo-white.png" alt="Prez Digital" width="600" height="117"></a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#plans">Plans</a></li><li><a href="#advice">Free advice</a></li><li><a href="#contact">Contact</a></li></ul>
   <a class="btn" href="#free">Free week</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Social media for Newcastle businesses.</h1>
-    <p class="lead">Send me photos from your phone. I turn them into posts and stories, write the captions in your voice, and you OK everything before it goes up.</p>
-    <div class="row"><a class="btn" href="#free">Get a free week of posts</a><a class="btn line" href="#plans">See plans</a></div>
+<header class="hero on-blue" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Presence, by design.</h1>
+      <p class="lead">Your customers check your page before they ever walk in. We make sure it looks as good as the real thing.</p>
+      <div class="row"><a class="btn" href="#free">Get a free mock-up week</a><a class="btn line" href="#plans">See plans</a></div>
+    </div>
+    <img class="ph" src="img/reece-phone.jpg" alt="Reece checking a business page on his phone with a coffee" width="1450" height="2576" fetchpriority="high">
   </div>
-  <img src="img/reece-phone.jpg" alt="Reece checking a business page on his phone with a coffee" width="1450" height="2576" fetchpriority="high">
-</div>
-<div class="wrap"><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<div style="height:0"></div></header>
+  <div class="wrap"><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="bars-end"></div>
+</header>
 
-<section id="work"><div class="wrap two flip">
-  <div>
-    <h2>Look at it like a customer would.</h2>
-    <p class="lead">Before someone rings you or walks in, they look at your Facebook and Instagram. If you haven't posted in a month, they figure you've shut and go to the next business.</p>
-    <p class="lead">That's the job. You send me photos of your work, your shop, your team, whatever's on. I turn them into posts and stories that look sharp, write the captions the way you'd say it, and plan the month so there's always something going up. I also build websites.</p>
-    <p class="lead">Here's a sample makeover I did for a local barber. Same shop, same chairs. Drag the line.</p>
-  </div>
-  <div class="ba-frame" id="ba">
-    <img src="img/ba-after-v4.jpg" alt="Barber Instagram profile after: branded posts, logo, highlight covers, clear bio and booking link" width="720" height="1200" loading="lazy">
-    <div class="ba-before"><img src="img/ba-before-v3.jpg" alt="Barber Instagram profile before: mismatched templates, notices and unedited photos" width="720" height="1200" loading="lazy"></div>
-    <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-    <div class="ba-line"><i>&harr;</i></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+<section id="why"><div class="wrap">
+  <h2>Modern customers. Modern marketing.</h2>
+  <div class="why">
+    <div><b>They check you first.</b><p>Before anyone calls, books or walks in, they look you up. Your page is your first impression.</p></div>
+    <div><b>Quiet looks closed.</b><p>A page that hasn't posted in weeks makes people wonder if you're still open.</p></div>
+    <div><b>Seen means chosen.</b><p>The business that shows up in the feed every week is the one people remember when they need it.</p></div>
   </div>
 </div></section>
 
-<section id="reviews"><div class="wrap">
-  <h2>What clients say</h2>
+<section id="services" class="on-dark"><div class="wrap">
+  <h2>Everything your page needs, nothing it doesn't.</h2>
+  <div class="svc">
+    <article class="wide"><div><span class="num">01</span><h3>Content that looks like you.</h3><p>Posts and stories made from your own photos, with captions written in your voice. A look that's yours, not a template every other business is using.</p></div><img src="img/post-coffee.jpg" alt="Sample café post" width="720" height="900" loading="lazy" style="max-width:300px"></article>
+    <article><span class="num">02</span><h3>Content planning</h3><p>A plan for the month, so every post has a reason to be there.</p></article>
+    <article><span class="num">03</span><h3>Marketing</h3><p>Launches, offers, events and promos that get people through the door.</p></article>
+    <article class="wide"><div><span class="num">04</span><h3>Websites</h3><p>Designed, built, hosted and looked after every month. Here's a sample we designed for a café.</p></div><img src="img/sample-site-v2.jpg" alt="Sample café website" width="960" height="600" loading="lazy"></article>
+    <article><span class="num">05</span><h3>Custom packs</h3><p>Need something different? We build a pack around your business.</p></article>
+    <article><span class="num">06</span><h3>Branding</h3><p>Colours, fonts and a feed that all feel like one business.</p></article>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Made to stop the scroll.</h2>
+  <p class="lead">Sample posts we designed for different kinds of local business.</p>
+  <div class="shots">
+    <figure><img src="img/post-barber.jpg" alt="Sample barber post" width="720" height="900" loading="lazy"><figcaption>Barber, weekend bookings</figcaption></figure>
+    <figure><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900" loading="lazy"><figcaption>Gym, challenge launch</figcaption></figure>
+    <figure><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900" loading="lazy"><figcaption>Florist, delivery promo</figcaption></figure>
+  </div>
+  <div class="ba">
+    <div>
+      <h2 style="font-size:clamp(28px,6vw,44px)">Before &amp; after.</h2>
+      <p class="lead">A sample makeover for a local barber. Same shop, same chairs. The difference is a real brand, posts with a reason to book, and a page that looks open. Drag to compare.</p>
+    </div>
+    <div class="ba-frame" id="ba">
+      <img src="img/ba-after-v4.jpg" alt="Barber Instagram profile after: branded posts, logo, highlight covers, clear bio and booking link" width="720" height="1200" loading="lazy">
+      <div class="ba-before"><img src="img/ba-before-v3.jpg" alt="Barber Instagram profile before: mismatched templates, notices and unedited photos" width="720" height="1200" loading="lazy"></div>
+      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+      <div class="ba-line"><i>&harr;</i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+  </div>
+</div></section>
+
+<section id="reviews" class="on-blue"><div class="wrap">
+  <h2>Don't take our word.</h2>
   <div class="rev">
     <blockquote>
       "Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <b>I landed a client off ten emails</b>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."
@@ -207,34 +249,35 @@ footer .biglogo{width:100%;max-width:560px;margin:0 0 28px}
       <cite><strong>James</strong>, TAF Carpentry &amp; Joinery</cite>
     </blockquote>
   </div>
-  <p class="partner"><strong>Singleton Greyhounds RLFC.</strong> Official social media partner for the 2027 season.</p>
+  <p class="partner">Official social media partner of Singleton Greyhounds RLFC for the 2027 season.</p>
 </div></section>
 
 <section id="meet"><div class="wrap two">
-  <img src="img/reece-meet.jpg" alt="Reece, founder of Prez Digital" width="941" height="1672" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 28%">
+  <img src="img/reece-meet.jpg" alt="Reece, founder of Prez Digital" width="941" height="1672" loading="lazy" style="aspect-ratio:4/5;object-position:50% 28%">
   <div>
     <h2>G'day, I'm Reece.</h2>
     <p class="lead">I'm young, I grew up on the apps your customers scroll every day, and I know what makes people stop on a post. But I've also done the hard yards. I've worked shifts in the mines and nights behind a bar, so I know what it's like to be flat out all week and still need the business to look the part.</p>
     <p class="lead">I've spent the last six years painting murals and large-scale artwork, with a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
     <p class="lead">When you message Prez, you're talking to me. Not a call centre.</p>
-    <div class="row"><a class="btn line" href="#contact">Say g'day</a></div>
+    <div class="facts"><span>Newcastle local</span><span>Cert III Visual Arts &amp; Design</span><span>6 years of mural art</span><span>Ex-mines</span><span>Behind the bar</span></div>
+    <div class="row"><a class="btn" href="#contact">Say g'day</a></div>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap two flip">
+<section id="how" class="on-dark"><div class="wrap two flip">
   <div>
-    <h2>How it works.</h2>
+    <h2>Three steps. That's it.</h2>
     <ol class="steps">
       <li><span>1</span><div><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div></li>
-      <li><span>2</span><div><h3>I design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div></li>
-      <li><span>3</span><div><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media I post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div></li>
+      <li><span>2</span><div><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div></li>
+      <li><span>3</span><div><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media we post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div></li>
     </ol>
   </div>
-  <img src="img/reece-desk.jpg" alt="Reece working at his desk" width="1206" height="2093" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:60% 50%">
+  <img src="img/reece-desk.jpg" alt="Reece working at his desk" width="1206" height="2093" loading="lazy" style="aspect-ratio:4/5;object-position:60% 50%">
 </div></section>
 
 <section id="plans"><div class="wrap">
-  <h2>Plans</h2>
+  <h2>Pick your pace.</h2>
   <div class="plans">
     <div class="plan main">
       <h3>Full Media</h3>
@@ -262,46 +305,59 @@ footer .biglogo{width:100%;max-width:560px;margin:0 0 28px}
       </ul>
       <a class="btn line" href="#free">Start with a free week</a>
     </div>
+    <div class="plan">
+      <h3>Custom</h3>
+      <div class="amt" style="font-size:38px">Your call</div>
+      <p class="for">Built around what your business actually needs.</p>
+      <ul>
+        <li>Mix and match any service</li>
+        <li>Content planning and marketing</li>
+        <li>Launches, events and campaigns</li>
+        <li>Priced to fit</li>
+      </ul>
+      <a class="btn line" href="#contact">Let's talk</a>
+    </div>
   </div>
-  <p class="fine"><strong>3-month minimum</strong> on both plans, then month to month. Cancel any time after that. Need something different, like a launch, an event or a campaign? <a href="#contact">Tell me what you need</a> and I'll price it to fit.</p>
+  <p class="fine">All plans are month to month after a <strong>3-month minimum</strong>. Cancel any time after that.</p>
   <div class="adds">
     <div class="add"><h3>Website add-on</h3><div class="p">$199<small> / month</small></div><p>Custom designed and built, hosted, with monthly updates. No big upfront cost. 3-month minimum. If you cancel, the domain stays yours and the site comes down.</p></div>
-    <div class="add"><h3>Single post</h3><div class="p">$40<small> / post</small></div><p>Need one post for a launch, event or special? Send the photo, I'll design it and write the caption.</p></div>
+    <div class="add"><h3>Single post</h3><div class="p">$40<small> / post</small></div><p>Need one post for a launch, event or special? Send the photo, we'll design it and write the caption.</p></div>
   </div>
 </div></section>
 
-<section class="free" id="free"><div class="wrap">
+<section class="free on-blue" id="free"><div class="wrap">
   <h2>Try a week free.</h2>
-  <p>Send me a handful of photos and what's coming up. I'll mock up a full week of posts for your page. If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
+  <p>Send us a handful of photos and what's coming up. We'll mock up a full week of posts for your page. If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
   <a class="btn" href="#contact">Get my free week</a>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2>Questions.</h2>
-  <details><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. I handle the design and captions, and on Full Media the posting too.</p></details>
+  <h2>Good questions.</h2>
+  <details><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design and captions, and on Full Media the posting too.</p></details>
   <details><summary>Do I see posts before they go up?</summary><p>Always. Nothing goes live without your OK.</p></details>
   <details><summary>Do you need to come out to my business?</summary><p>No. Everything is done remotely, so there's no time out of your day.</p></details>
-  <details><summary>Do you post it for me?</summary><p>On Full Media, yes. Once you OK it, I post it to Facebook and Instagram for you. On Starter, I send it to your phone ready to go with the caption, and you just hit post.</p></details>
+  <details><summary>Do you post it for me?</summary><p>On Full Media, yes. Once you OK it, we post it to Facebook and Instagram for you. On Starter, we send it to your phone ready to go with the caption, and you just hit post.</p></details>
   <details><summary>Is there a lock-in contract?</summary><p>Plans have a 3-month minimum, then they're month to month. That's enough time to see real results.</p></details>
-  <details><summary>What's the free week?</summary><p>Send me a handful of photos and I'll design a full week of posts for your page. You see exactly what you'd get before paying anything.</p></details>
+  <details><summary>What's the free mock-up week?</summary><p>Send us a handful of photos and we'll design a full week of posts for your page. You see exactly what you'd get before paying anything.</p></details>
 </div></section>
 
-<section id="advice"><div class="wrap">
-  <h2>Doing it yourself for now?</h2>
-  <div class="two flip" style="align-items:start">
-    <div>
-      <p class="lead">Post your real work. Your own photos beat stock every time, because people want to see you, your place and what you actually do.</p>
-      <p class="lead">Three decent posts a week, every week, does more than ten in a burst and then nothing for a month. Lead with your best photo and keep the first line short.</p>
-      <p class="lead">Check your bio says what you do, where you are and how to book. Reply to every comment and message within a day. And end each post by telling people what to do next, whether that's call, book or message.</p>
-      <p class="lead">More on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a>.</p>
-    </div>
-    <img src="img/reece-car.jpg" alt="Reece in the car with a coffee" width="1206" height="2114" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;max-width:360px;width:100%">
+<section id="advice" style="padding-top:0"><div class="wrap">
+  <h2>Free advice, on the house.</h2>
+  <p class="lead">Doing it yourself for now? Start here.</p>
+  <div class="tips">
+    <div><span class="num">01</span><h3>Post your real work.</h3><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
+    <div><span class="num">02</span><h3>Consistent beats constant.</h3><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
+    <div><span class="num">03</span><h3>Win the first second.</h3><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
+    <div><span class="num">04</span><h3>Fix your bio.</h3><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
+    <div><span class="num">05</span><h3>Reply to everyone.</h3><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
+    <div><span class="num">06</span><h3>End with an ask.</h3><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
   </div>
+  <p class="fine" style="margin-top:26px">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener"><strong>@prez.digital</strong></a></p>
 </div></section>
 
-<section id="contact"><div class="wrap">
+<section id="contact" class="on-dark"><div class="wrap">
   <h2>Let's build yours.</h2>
-  <p class="lead">Email, call, text or DM. I usually get back to you the same day.</p>
+  <p class="lead mute">Email, call, text or DM. We usually get back to you the same day.</p>
   <div class="ways">
     <a href="mailto:admin@prez.digital">admin@prez.digital <span>Email</span></a>
     <a href="tel:+61415390241">0415 390 241 <span>Call</span></a>
@@ -316,6 +372,6 @@ footer .biglogo{width:100%;max-width:560px;margin:0 0 28px}
   <div class="foot"><span>Prez Digital &middot; Newcastle, NSW</span><span>ABN 58 142 194 381</span></div>
 </div></footer>
 
-<script>(function(){var f=document.getElementById('ba');if(!f)return;var r=f.querySelector('input');function u(){f.style.setProperty('--x',r.value+'%')}r.addEventListener('input',u);})();</script>
+<script>(function(){var f=document.getElementById('ba');if(!f)return;var r=f.querySelector('input');r.addEventListener('input',function(){f.style.setProperty('--x',r.value+'%')});})();</script>
 </body>
 </html>
