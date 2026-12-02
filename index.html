@@ -28,14 +28,9 @@ body{background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,sans
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.it{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;font-variation-settings:"SOFT" 0,"WONK" 0}
+.it{font:inherit;color:inherit;letter-spacing:inherit}
 .blue{color:var(--blue)}
 
-/* grain */
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 
 /* nav */
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px}
@@ -72,20 +67,11 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 48px;overflow:hidden;isolation:isolate}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;will-change:transform}
-.orb.a{width:70vmax;height:70vmax;left:-20vmax;top:-25vmax;background:radial-gradient(circle,rgba(36,164,204,.55),rgba(36,164,204,0) 65%);animation:drift1 18s ease-in-out infinite alternate}
-.orb.b{width:55vmax;height:55vmax;right:-22vmax;top:10vh;background:radial-gradient(circle,rgba(92,200,234,.28),rgba(92,200,234,0) 65%);animation:drift2 22s ease-in-out infinite alternate}
-.orb.c{width:40vmax;height:40vmax;left:20vw;bottom:-25vmax;background:radial-gradient(circle,rgba(20,80,110,.6),rgba(20,80,110,0) 65%);animation:drift1 26s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(12vw,10vh) scale(1.1)}}
-@keyframes drift2{to{transform:translate(-14vw,-8vh) scale(.92)}}
-.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.35;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(36,164,204,.2);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(36,164,204,0)}}
 h1{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(56px,15vw,190px);line-height:.86;letter-spacing:-.035em}
-h1 .it{font-weight:400;letter-spacing:-.03em;color:var(--blue-2)}
+
 .hero-foot{margin-top:34px;display:grid;gap:26px;grid-template-columns:1fr;align-items:end}
 .hero-foot p{max-width:30em;color:#cfccc5;font-size:18px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -98,34 +84,22 @@ h1 .it{font-weight:400;letter-spacing:-.03em;color:var(--blue-2)}
 .btn:hover .arrow{transform:translateX(4px)}
 
 /* rotating badge (the moving decal) */
-.badge{position:absolute;right:20px;top:110px;width:132px;height:132px}
-.badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
-.badge text{font-family:"Archivo",sans-serif;font-size:10.4px;font-weight:700;letter-spacing:.24em;fill:var(--text);text-transform:uppercase}
-.badge .core{position:absolute;inset:30%;border-radius:50%;overflow:hidden;box-shadow:0 0 40px rgba(36,164,204,.6)}
-.badge .core img{width:100%;height:100%;object-fit:cover}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg)}
-.track{display:flex;width:max-content;animation:scroll 32s linear infinite}
-.track span{font-weight:800;font-variation-settings:"wdth" 90;font-size:clamp(26px,5vw,48px);letter-spacing:-.02em;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
-.track span::after{content:"";width:.28em;height:.28em;background:var(--blue);transform:rotate(45deg);flex:none}
-.track span:nth-child(even){font-family:"Fraunces",serif;font-style:italic;font-weight:400;text-transform:none;color:var(--mute)}
-@keyframes scroll{to{transform:translateX(-50%)}}
 
 /* sections */
 section{padding:96px 0}
 .label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .label b{color:var(--blue);font-weight:700}
 h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,88px);line-height:.92;letter-spacing:-.03em}
-h2 .it{font-weight:400;color:var(--blue-2)}
+
 .lead{color:#bfbcb5;max-width:34em;font-size:18px;margin-top:22px}
 
 /* statement */
 .statement #words{font-weight:700;font-variation-settings:"wdth" 92;font-size:clamp(30px,5.4vw,64px);line-height:1.05;letter-spacing:-.025em;max-width:16em}
 .statement .dim{color:#4a4b50;transition:color .6s}
 .statement .on .dim{color:var(--text)}
-.statement .it{color:var(--blue-2);font-weight:400}
+
 
 .why{margin-top:48px;display:grid;gap:0;grid-template-columns:1fr;border-top:1px solid var(--line)}
 .why>div{padding:24px 0;border-bottom:1px solid var(--line)}
@@ -139,7 +113,7 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .cell:hover{border-color:rgba(36,164,204,.5);transform:translateY(-3px)}
 .cell .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cell h3{font-size:26px;font-weight:800;font-variation-settings:"wdth" 92;letter-spacing:-.02em;margin:46px 0 8px;line-height:1.05}
-.cell h3 .it{font-weight:400;color:var(--blue-2)}
+
 .cell p{color:var(--mute);font-size:16px;max-width:28em}
 .cell.big{background:linear-gradient(140deg,#123a48 0%,#0f1d24 55%,var(--card) 100%)}
 .cell.big h3{font-size:clamp(30px,4vw,44px)}
@@ -207,7 +181,7 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 /* work */
 .work{background:var(--paper);color:var(--ink)}
 .work .label{color:#6b685f}
-.work h2 .it{color:#147a9a}
+
 .work .lead{color:#55524c}
 .shots{margin-top:44px;display:grid;grid-template-columns:1fr;gap:16px}
 .shot{border-radius:18px;overflow:hidden;background:#ddd;aspect-ratio:4/5}
@@ -305,7 +279,7 @@ h2 .it{font-weight:400;color:var(--blue-2)}
 .free::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,#24A4CC,#5cc8ea,#147a9a,#24A4CC);animation:spin 14s linear infinite;opacity:.9}
 .free::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:26px;background:radial-gradient(ellipse at top,#2bb2db,#1a8db1 70%)}
 .free h2{font-size:clamp(40px,8vw,96px)}
-.free h2 .it{color:#fff}
+
 .free p{max-width:32em;margin:18px auto 30px;font-size:18px;color:#e8f7fc}
 .free .btn{background:#fff;color:var(--ink)}
 .free .btn:hover{background:var(--ink);color:#fff}
@@ -354,7 +328,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   .hero{padding-bottom:64px}
   .hero-foot{grid-template-columns:1.2fr 1fr}
   .hero-foot .ctas{justify-content:flex-end}
-  .badge{width:170px;height:170px;right:48px;top:130px}
   .bento{grid-template-columns:repeat(6,1fr)}
   .cell{grid-column:span 2}
   .cell.big{grid-column:span 4;grid-row:span 2;grid-template-columns:1.1fr .9fr;align-items:center;min-height:480px}
@@ -393,18 +366,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 </nav>
 
 <header class="hero" id="top">
-  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
-  <div class="hero-grid"></div>
-  <div class="bars-deco hero-bars" aria-hidden="true"><i class="bb" style="width:46%"></i><i class="bb" style="width:30%;margin-left:48%"></i></div>
+    <div class="bars-deco hero-bars" aria-hidden="true"><i class="bb" style="width:46%"></i><i class="bb" style="width:30%;margin-left:48%"></i></div>
   <div class="bars-deco hero-bars2" aria-hidden="true"><i class="gb" style="width:58%;margin-left:30%"></i><i class="gb thin" style="width:44%;margin-left:12%"></i></div>
-
-  <div class="badge" aria-hidden="true">
-    <svg viewBox="0 0 100 100">
-      <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-      <text><textPath href="#circ" textLength="236" lengthAdjust="spacing">Presence by design • Prez Digital •</textPath></text>
-    </svg>
-    <div class="core"><img src="img/mark.png" alt="" width="240" height="240"></div>
-  </div>
 
   <div class="wrap" style="width:100%">
     <p class="eyebrow rv">Social media &middot; Content &middot; Websites</p>
@@ -418,13 +381,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     </div>
   </div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Social media</span><span>custom packs</span>
-    <span>Posts</span><span>stories</span><span>Content planning</span><span>marketing</span><span>Websites</span><span>branding</span><span>Social media</span><span>custom packs</span>
-  </div>
-</div>
 
 <section class="statement" style="position:relative;overflow:hidden">
   <div class="ring spin" style="width:520px;height:520px;right:-180px;top:40px"></div><div class="ring spin r" style="width:340px;height:340px;right:-90px;top:130px"></div>
