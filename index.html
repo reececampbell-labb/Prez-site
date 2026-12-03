@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Fraunces:ital,opsz,wght@1,9..144,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0c0e; --bg-2:#131418; --card:#16181d; --line:rgba(255,255,255,.09);
@@ -35,15 +35,15 @@ a{color:inherit}
 /* nav */
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 14px}
 .nav-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(14,15,18,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(14,15,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nav img{height:26px;width:auto}
 .logo-l{position:relative;display:inline-block;padding-top:6px}
-.logo-l::before{content:"";position:absolute;top:0;right:0;width:62%;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(36,164,204,0),var(--blue) 40%,var(--blue-2))}
+.logo-l::before{content:"";position:absolute;top:0;right:0;width:62%;height:2px;border-radius:2px;background:var(--blue)}
 /* brand bars (from the Prez covers) */
 .bars-deco{position:absolute;left:0;right:0;pointer-events:none;display:grid;gap:12px}
 .bars-deco i{display:block;height:12px;border-radius:0 12px 12px 0;transform-origin:left;animation:barin 1.6s cubic-bezier(.2,.7,.2,1) both}
-.bars-deco i.bb{background:linear-gradient(90deg,var(--blue),rgba(92,200,234,.25))}
-.bars-deco i.gb{background:linear-gradient(90deg,rgba(150,155,170,.55),rgba(150,155,170,0));border-radius:12px}
+.bars-deco i.bb{background:var(--blue)}
+.bars-deco i.gb{background:#2a2d33;border-radius:12px}
 .bars-deco i.thin{height:7px}
 .bars-deco i:nth-child(2){animation-delay:.25s}
 @keyframes barin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -52,44 +52,35 @@ a{color:inherit}
 .divider{position:relative;height:60px;display:grid;gap:10px;align-content:center;overflow:hidden}
 .divider i{display:block;height:8px;border-radius:8px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .divider.in i{transform:scaleX(1)}
-.divider i:nth-child(1){width:38%;background:linear-gradient(90deg,var(--blue),rgba(92,200,234,.1));border-radius:0 8px 8px 0}
-.divider i:nth-child(2){width:52%;margin-left:30%;background:linear-gradient(90deg,rgba(150,155,170,.4),rgba(150,155,170,0));transition-delay:.2s}
-/* abstract rings */
-.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08);pointer-events:none}
-.ring::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue);top:-5px;left:50%;box-shadow:0 0 16px var(--blue)}
-.ring.spin{animation:spin 40s linear infinite}
-.ring.spin.r{animation-direction:reverse;animation-duration:60s}
+.divider i:nth-child(1){width:38%;background:var(--blue);border-radius:0 8px 8px 0}
+.divider i:nth-child(2){width:52%;margin-left:30%;background:#2a2d33;transition-delay:.2s}
 .nav-links{display:none;gap:26px;font-size:14px;color:var(--mute)}
 .nav-links a{text-decoration:none}
 .nav-links a:hover{color:var(--text)}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--text);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:var(--text);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 .pill:hover{background:var(--blue);color:#fff}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 48px;overflow:hidden;isolation:isolate}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(36,164,204,.2);animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(36,164,204,0)}}
+.eyebrow{font-size:16px;color:var(--mute);margin-bottom:24px}
 h1{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(56px,15vw,190px);line-height:.86;letter-spacing:-.035em}
 
 .hero-foot{margin-top:34px;display:grid;gap:26px;grid-template-columns:1fr;align-items:end}
 .hero-foot p{max-width:30em;color:#cfccc5;font-size:18px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,background .2s,color .2s,border-color .2s}
 .btn.solid{background:var(--blue);color:#fff}
-.btn.solid:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn.solid:hover{background:#fff;color:var(--ink)}
 .btn.line{border:1px solid rgba(255,255,255,.25)}
-.btn.line:hover{border-color:#fff;transform:translateY(-2px)}
+.btn.line:hover{border-color:#fff}
 .arrow{display:inline-block;transition:transform .2s}
 .btn:hover .arrow{transform:translateX(4px)}
 
-/* rotating badge (the moving decal) */
-@keyframes spin{to{transform:rotate(360deg)}}
 
 
 /* sections */
 section{padding:96px 0}
-.label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.label{font-size:16px;color:var(--blue);margin-bottom:20px;font-weight:600}
 .label b{color:var(--blue);font-weight:700}
 h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,88px);line-height:.92;letter-spacing:-.03em}
 
@@ -97,8 +88,6 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 
 /* statement */
 .statement #words{font-weight:700;font-variation-settings:"wdth" 92;font-size:clamp(30px,5.4vw,64px);line-height:1.05;letter-spacing:-.025em;max-width:16em}
-.statement .dim{color:#4a4b50;transition:color .6s}
-.statement .on .dim{color:var(--text)}
 
 
 .why{margin-top:48px;display:grid;gap:0;grid-template-columns:1fr;border-top:1px solid var(--line)}
@@ -110,22 +99,20 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 /* services bento */
 .bento{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
 .cell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:border-color .3s,transform .3s}
-.cell:hover{border-color:rgba(36,164,204,.5);transform:translateY(-3px)}
+.cell:hover{border-color:rgba(36,164,204,.5)}
 .cell .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cell h3{font-size:26px;font-weight:800;font-variation-settings:"wdth" 92;letter-spacing:-.02em;margin:46px 0 8px;line-height:1.05}
 
 .cell p{color:var(--mute);font-size:16px;max-width:28em}
-.cell.big{background:linear-gradient(140deg,#123a48 0%,#0f1d24 55%,var(--card) 100%)}
+.cell.big{background:#10262f}
 .cell.big h3{font-size:clamp(30px,4vw,44px)}
-.cell .glow{position:absolute;width:260px;height:260px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(36,164,204,.45),transparent 65%);filter:blur(20px);animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.25);opacity:.6}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags span{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#cfccc5}
+.tags span{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:#cfccc5}
 
 /* mini mockups inside cells */
 .mock{margin-top:22px;border-radius:14px;border:1px solid var(--line);background:#0e1013;overflow:hidden}
 .cell.big{display:grid;gap:24px}
-.phone{position:relative;width:62%;max-width:250px;margin:0 auto 6px;aspect-ratio:9/18.5;border-radius:34px;background:#050506;border:1px solid rgba(255,255,255,.14);padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(36,164,204,.25);animation:float 6s ease-in-out infinite}
+.phone{position:relative;width:62%;max-width:250px;margin:0 auto 6px;aspect-ratio:9/18.5;border-radius:34px;background:#050506;border:1px solid rgba(255,255,255,.14);padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:30%;height:16px;border-radius:12px;background:#000;z-index:2}
 .phone{overflow:hidden}
 .phone .scr{position:absolute;inset:9px;border-radius:26px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
@@ -142,77 +129,62 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .phone .scr img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .phone .acts{display:flex;gap:11px;padding:8px 10px 4px;align-items:center}
 .phone .acts svg{width:17px;height:17px;stroke:#111;stroke-width:1.9;fill:none}
-.phone .acts .heart{fill:#ef3b52;stroke:#ef3b52;animation:likepop 3s ease-in-out infinite;transform-origin:center}
+.phone .acts .heart{fill:#ef3b52;stroke:#ef3b52}
 .phone .acts .save{margin-left:auto}
 .phone .likes{padding:0 10px 3px;font-size:9px;color:#111}
-@keyframes likepop{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.35)}}
-@keyframes float{50%{transform:translateY(-10px)}}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:12px}
 .cal span{font-size:10px;color:var(--mute);text-align:center}
 .cal i{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.05);display:block}
 .cal i.p{background:var(--blue)}.cal i.s{background:rgba(92,200,234,.35)}
-.cal i.p{animation:blink 4s ease-in-out infinite}.cal i.p:nth-of-type(3n){animation-delay:1.3s}.cal i.p:nth-of-type(4n){animation-delay:2.6s}
-@keyframes blink{50%{opacity:.45}}
 .bars{display:flex;align-items:flex-end;gap:8px;height:92px;padding:14px}
-.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#147a9a,#5cc8ea);transform-origin:bottom;animation:grow 3.2s cubic-bezier(.2,.7,.2,1) infinite alternate}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:#2a2d33}
+.bars i:last-child{background:var(--blue)}
 .bars i:nth-child(1){height:22%}.bars i:nth-child(2){height:35%;animation-delay:.15s}.bars i:nth-child(3){height:30%;animation-delay:.3s}.bars i:nth-child(4){height:52%;animation-delay:.45s}.bars i:nth-child(5){height:68%;animation-delay:.6s}.bars i:nth-child(6){height:94%;animation-delay:.75s}
-@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.dms{padding:10px;display:grid;gap:6px}
-.dms p{max-width:85%;font-size:12.5px;padding:7px 12px;border-radius:16px;color:#e8e5de;margin:0}
-.dms .them{background:#23262d;border-bottom-left-radius:4px}
-.dms .us{background:var(--blue);color:#fff;justify-self:end;border-bottom-right-radius:4px}
-.dms .typing{display:flex;gap:4px;padding:12px 14px;background:#23262d;border-radius:16px;width:max-content}
-.dms .typing b{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1.2s infinite}
-.dms .typing b:nth-child(2){animation-delay:.2s}.dms .typing b:nth-child(3){animation-delay:.4s}
-@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
 .browser .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
 .browser .bar b{width:9px;height:9px;border-radius:50%;background:#33363d;display:block}
-.browser .bar span{margin-left:10px;font-size:11px;color:var(--mute);background:#1a1d22;padding:3px 10px;border-radius:999px}
+.browser .bar span{margin-left:10px;font-size:11px;color:var(--mute);background:#1a1d22;padding:3px 10px;border-radius:6px}
 .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* process */
 .steps{margin-top:48px;display:grid;gap:0;border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:28px 0;border-bottom:1px solid var(--line)}
-.step .k{font-family:"Fraunces",serif;font-style:italic;font-size:30px;color:var(--blue);line-height:1}
+.step .k{font-size:30px;font-weight:800;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
 .step h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
 .step p{color:var(--mute);grid-column:2}
 @media (min-width:760px){.step p{grid-column:auto}}
 
 /* work */
 .work{background:var(--paper);color:var(--ink)}
-.work .label{color:#6b685f}
+.work .label{color:#14708c}
 
 .work .lead{color:#55524c}
 .shots{margin-top:44px;display:grid;grid-template-columns:1fr;gap:16px}
 .shot{border-radius:18px;overflow:hidden;background:#ddd;aspect-ratio:4/5}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.shot:hover img{transform:scale(1.04)}
+.shot img{width:100%;height:100%;object-fit:cover}
 .cap{font-size:14px;color:#6b685f;margin-top:10px}
 
 .feed-h{margin-top:64px;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
 .ba{margin-top:72px;display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
 .ba-txt h3{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .ba-txt p{margin-top:16px;color:#6b685f;font-size:17px;line-height:1.55;max-width:26em}
-.ba-frame{position:relative;border-radius:28px;overflow:hidden;border:8px solid #16181d;box-shadow:0 30px 60px rgba(0,0,0,.18);aspect-ratio:3/5;user-select:none;touch-action:pan-y}
+.ba-frame{position:relative;border-radius:28px;overflow:hidden;border:8px solid #16181d;box-shadow:0 30px 60px rgba(0,0,0,.18);aspect-ratio:511/957;user-select:none;touch-action:pan-y}
 .ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#24A4CC;pointer-events:none}
 .ba-line i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#24A4CC;color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.ba-tag{position:absolute;bottom:12px;background:rgba(22,24,29,.85);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+.ba-tag{position:absolute;top:12px;background:rgba(22,24,29,.85);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;pointer-events:none}
 .ba-tag.l{left:12px}.ba-tag.r{right:12px;background:#24A4CC}
 .ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
 @media(max-width:760px){.ba{grid-template-columns:1fr;gap:24px}.ba-frame{max-width:340px;width:100%;margin:0 auto}}
 .feed{margin-top:16px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.feed img{flex:none;width:min(46vw,220px);aspect-ratio:9/16;object-fit:cover;border-radius:16px;scroll-snap-align:start;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .35s}
-.feed img:hover{transform:translateY(-6px)}
+.feed img{flex:none;width:min(46vw,220px);aspect-ratio:9/16;object-fit:cover;border-radius:16px;scroll-snap-align:start;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .feed img:nth-child(2){border-radius:16px 0 0 16px;margin-right:-12px}
 .feed img:nth-child(3){border-radius:0;margin-right:-12px}
 .feed img:nth-child(4){border-radius:0 16px 16px 0}
 
 .tips{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
-.tip{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);transition:border-color .3s,transform .35s}
-.tip.in:hover{border-color:rgba(92,200,234,.5);transform:translateY(-4px)}
-.tip span{font-family:"Fraunces",serif;font-style:italic;color:var(--blue);font-size:22px}
+.tip{padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--bg-2)}
+.tip span{color:var(--blue);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .tip b{display:block;font-size:21px;font-weight:800;margin:14px 0 6px;letter-spacing:-.01em}
 .tip p{color:var(--mute);font-size:16px}
 .more{margin-top:22px;color:var(--mute)}
@@ -222,9 +194,9 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .revs{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
 .rev{padding:32px;border:1px solid var(--line);border-radius:22px;background:var(--card);display:flex;flex-direction:column;gap:22px}
 .rev .stars{color:var(--blue-2);letter-spacing:4px;font-size:15px}
-.rev.partner .stars{letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700}
+.rev.partner .stars{font-size:15px;font-weight:600;letter-spacing:0}
 .rev blockquote{font-size:17px;line-height:1.6;color:#d9d6cf;flex:1}
-.rev blockquote mark{background:none;color:var(--text);font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:1.25em;box-shadow:inset 0 -.35em 0 rgba(36,164,204,.35)}
+.rev blockquote mark{background:none;color:var(--text);font-weight:600;box-shadow:inset 0 -.3em 0 rgba(36,164,204,.45)}
 .rev.big blockquote{font-size:19px}
 .rev-col{display:grid;gap:12px}
 .rev.partner blockquote{font-family:"Archivo",sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#cfccc5}
@@ -234,50 +206,70 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 @media (min-width:760px){.revs{grid-template-columns:1.25fr 1fr;align-items:stretch}}
 
 .meet{display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
-.meet-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1f6f8b,#0f2a35 55%,#0b0c0e);border:1px solid var(--line);display:grid;place-items:center}
-.meet-photo img{width:34%;border-radius:50%;box-shadow:0 0 60px rgba(36,164,204,.5)}
+.meet-photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
 .meet-photo img.me{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
-.meet-photo span{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.mp-bars{position:absolute;top:34px;left:0;right:0;display:grid;gap:10px}
-.mp-bars i{display:block;height:10px;border-radius:0 10px 10px 0;width:56%;background:linear-gradient(90deg,var(--blue),rgba(92,200,234,.2))}
-.mp-bars i:nth-child(2){width:40%;margin-left:44%;border-radius:10px;background:linear-gradient(90deg,rgba(150,155,170,.5),transparent)}
 .meet-text .lead{margin-top:18px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.facts span{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid rgba(92,200,234,.35);color:#cfe9f2;background:rgba(36,164,204,.08)}
+.facts span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:#cfccc5}
 @media (min-width:760px){.meet{grid-template-columns:.85fr 1.15fr;gap:72px}}
 
 /* plans */
 .plans{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
 .plan.in{transition:opacity .9s,transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
-.plan.in:hover{transform:scale(1.035);border-color:rgba(92,200,234,.55);box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 50px rgba(36,164,204,.18);z-index:2}
-.addon{transition:transform .35s,border-color .3s}.addon.in:hover{transform:scale(1.025);border-color:rgba(92,200,234,.55)}
-.plan .pn{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.plan.in:hover{border-color:rgba(92,200,234,.55)}
+.addon{transition:border-color .3s}.addon.in:hover{border-color:rgba(92,200,234,.55)}
+.plan .pn{font-size:18px;font-weight:700;color:var(--mute)}
 .plan .amt{font-weight:800;font-variation-settings:"wdth" 82;font-size:68px;line-height:1;letter-spacing:-.03em;margin-top:18px}
 .plan .amt small{font-size:17px;font-weight:500;color:var(--mute);letter-spacing:0;font-variation-settings:"wdth" 100}
-.plan .amt.word{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:58px}
+
 .plan .for{color:var(--mute);margin-top:10px;font-size:15px}
 .plan ul{list-style:none;margin:22px 0 26px;flex:1}
 .plan li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;display:flex;gap:10px}
 .plan li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:9px}
 .plan .btn{justify-content:center}
-.plan.hot{background:linear-gradient(160deg,#1b5c72 0%,#123a48 40%,#0f1418 100%);border-color:rgba(92,200,234,.4);position:relative}
+.plan.hot{background:#10262f;border-color:rgba(92,200,234,.4);position:relative}
 .plan.hot .pn{color:var(--blue-2)}
-.plan.hot .flag{position:absolute;top:24px;right:24px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--text);color:var(--ink)}
+.plan.hot .flag{position:absolute;top:24px;right:24px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--text);color:var(--ink)}
 .terms{margin-top:18px;color:var(--mute);font-size:15px}
 .terms b{color:var(--text)}
 .addons{margin-top:18px;display:grid;gap:12px;grid-template-columns:1fr}
 .addon{border:1px dashed rgba(255,255,255,.18);border-radius:22px;padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
 .addon h3{font-size:20px;font-weight:800}
-.addon h3 small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:4px}
+.addon h3 small{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:4px}
 .addon .p{font-weight:800;font-size:26px;white-space:nowrap}
 .addon .p small{font-size:14px;color:var(--mute);font-weight:500}
 .addon p{flex-basis:100%;color:var(--mute);font-size:15px}
 
+.cs-k{font-size:16px;font-weight:600;color:#14708c;margin-bottom:12px}
+.cs-stats{margin-top:28px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 32px;border-top:1px solid rgba(17,18,20,.12);padding-top:20px}
+.cs-stats dt{font-size:14px;color:#6b685f}
+.cs-stats dd{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cs-stats dd span{font-size:15px;font-weight:500;color:#6b685f;letter-spacing:0}
+/* forms */
+.form{display:grid;gap:12px;text-align:left}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form textarea{font:inherit;font-size:16px;width:100%;padding:14px 16px;border-radius:12px;border:1px solid transparent;background:#fff;color:var(--ink)}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.form .hp{position:absolute;left:-9999px}
+.form .btn{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.form .two{display:grid;gap:12px}
+.form small{font-size:13px;opacity:.8}
+@media (min-width:760px){.form .two{grid-template-columns:1fr 1fr}}
+.free .form{max-width:560px;margin:0 auto;color:#fff}
+.sent{display:none;max-width:560px;margin:0 auto;padding:20px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600}
+.is-sent .sent{display:block}.is-sent .form{display:none}
+.check{margin-top:48px;display:grid;gap:24px;padding:32px;border-radius:22px;background:var(--bg-2);border:1px solid var(--line)}
+.check h3{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.check p{color:var(--mute);margin-top:10px;max-width:28em}
+.check .form label{color:var(--text)}
+.check .form input{background:#0e1013;color:var(--text);border-color:var(--line)}
+.check .form input:focus{outline-color:var(--blue)}
+.check .sent{background:#10262f;color:var(--text);margin:0}
+@media (min-width:760px){.check{grid-template-columns:1fr 1fr;align-items:center;padding:40px}}
 /* free week */
-.free{position:relative;overflow:hidden;border-radius:28px;margin:0 20px 0;padding:72px 24px;text-align:center;background:var(--blue);color:#fff;isolation:isolate}
-.free::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,#24A4CC,#5cc8ea,#147a9a,#24A4CC);animation:spin 14s linear infinite;opacity:.9}
-.free::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:26px;background:radial-gradient(ellipse at top,#2bb2db,#1a8db1 70%)}
+.free{position:relative;overflow:hidden;border-radius:28px;margin:0 20px 0;padding:72px 24px;text-align:center;background:#1a8db1;color:#fff;isolation:isolate}
 .free h2{font-size:clamp(40px,8vw,96px)}
 
 .free p{max-width:32em;margin:18px auto 30px;font-size:18px;color:#e8f7fc}
@@ -302,20 +294,19 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .contact-grid{display:grid;gap:40px;grid-template-columns:1fr;margin-top:10px}
 .ways{display:grid;gap:10px}
 .ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;text-decoration:none;font-weight:700;font-size:clamp(18px,2.4vw,24px);transition:background .2s,border-color .2s}
-.ways a span{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.ways a span{font-size:14px;font-weight:500;color:var(--mute)}
 .ways a:hover{background:var(--card);border-color:rgba(36,164,204,.6)}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .verse-wrap{display:grid;gap:22px}
-.verse{font-family:"Fraunces",serif;font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.1;letter-spacing:-.02em;max-width:18em;color:#f2efe9}
-.verse .heart{display:inline-block;font-style:italic;color:var(--blue);transform:rotate(-7deg) skewX(-4deg);font-variation-settings:"SOFT" 0,"WONK" 0}
-.verse cite{display:block;margin-top:12px;font-family:"Archivo",sans-serif;font-style:normal;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.verse{font-weight:800;font-variation-settings:"wdth" 92;font-size:clamp(30px,5vw,60px);line-height:1.1;letter-spacing:-.02em;max-width:18em;color:#f2efe9}
+.verse .heart{color:inherit}
+.verse cite{display:block;margin-top:12px;font-family:"Archivo",sans-serif;font-style:normal;font-size:15px;font-weight:600;color:var(--blue)}
 .foot-row{margin-top:56px;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
 .foot-row img{height:20px;width:auto;opacity:.9}
-.bl-line{margin-top:48px;margin-left:auto;width:60%;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(36,164,204,0),var(--blue) 40%,var(--blue-2))}
+.bl-line{margin-top:48px;margin-left:auto;width:60%;height:3px;border-radius:3px;background:var(--blue)}
 .biglogo{width:100%;max-width:1136px;margin-top:14px;opacity:.95}
-.huge{margin-top:40px;font-weight:900;font-variation-settings:"wdth" 75;font-size:min(14vw,180px);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);user-select:none;white-space:nowrap;overflow:hidden}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -383,9 +374,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 </header>
 
 <section class="statement" style="position:relative;overflow:hidden">
-  <div class="ring spin" style="width:520px;height:520px;right:-180px;top:40px"></div><div class="ring spin r" style="width:340px;height:340px;right:-90px;top:130px"></div>
+  
   <div class="wrap">
-    <p class="label rv"><b>01</b> Why it matters</p>
+    <p class="label rv">Why it matters</p>
     <p id="words">Modern customers. Modern <span class="it">marketing.</span></p>
     <div class="why">
       <div class="rv"><b>They check you first.</b><p>Before anyone calls, books or walks in, they look you up. Your page is your first impression.</p></div>
@@ -397,12 +388,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="services" style="padding-top:0">
   <div class="wrap">
-    <p class="label rv"><b>02</b> What we do</p>
+    <p class="label rv">What we do</p>
     <h2 class="rv">Everything your page needs, <span class="it">nothing it doesn't.</span></h2>
     <div class="bento">
       <article class="cell big rv">
-        <div class="glow"></div>
-        <div>
+                <div>
           <span class="n">01</span>
           <h3>Content that looks <span class="it">like you.</span></h3>
           <p>Posts and stories made from your own photos, with captions written in your voice. A look that's yours, not a template every other business is using.</p>
@@ -456,7 +446,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section class="work" id="work">
   <div class="wrap">
-    <p class="label rv"><b>03</b> Selected work</p>
+    <p class="label rv">Selected work</p>
     <h2 class="rv">Made to <span class="it">stop the scroll.</span></h2>
     <p class="lead rv">Sample posts we designed for different kinds of local business.</p>
     <div class="shots">
@@ -464,11 +454,20 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <figure class="rv d1"><div class="shot"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></div><figcaption class="cap">Gym, challenge launch</figcaption></figure>
       <figure class="rv d2"><div class="shot"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></div><figcaption class="cap">Florist, delivery promo</figcaption></figure>
     </div>
-    <div class="ba rv">
-      <div class="ba-txt"><h3>Before <span class="it">&amp; after.</span></h3><p>A sample makeover for a local barber. Same shop, same chairs. The difference is a real brand, posts with a reason to book, and a page that looks open. Drag to compare.</p></div>
+    <div class="ba rv" id="results">
+      <div class="ba-txt">
+        <p class="cs-k">Real result</p>
+        <h3>TAF Carpentry &amp; Joinery, one week in</h3>
+        <p>A local carpenter with a quiet page. We rebuilt the bio, added highlight covers and posted real jobs, reviews and a face to the name. Drag to compare.</p>
+        <dl class="cs-stats">
+          <div><dt>Followers</dt><dd>62 <span>to</span> 118</dd></div>
+          <div><dt>Posts</dt><dd>9 <span>to</span> 20</dd></div>
+          <div><dt>First enquiries</dt><dd>6 days</dd></div>
+        </dl>
+      </div>
       <div class="ba-frame" id="ba" style="--x:50%">
-        <img src="img/ba-after-v4.jpg" alt="Barber Instagram profile after: branded posts, logo, highlight covers, clear bio and booking link" width="720" height="1200">
-        <div class="ba-before"><img src="img/ba-before-v3.jpg" alt="Barber Instagram profile before: mismatched templates, notices and unedited photos" width="720" height="1200"></div>
+        <img src="img/taf-after.jpg" alt="TAF Carpentry Instagram after one week: 20 posts, 118 followers, highlight covers and branded posts" width="511" height="957">
+        <div class="ba-before"><img src="img/taf-before.jpg" alt="TAF Carpentry Instagram before: 9 posts, 62 followers, unedited job photos" width="511" height="957"></div>
         <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
         <div class="ba-line"><i>&harr;</i></div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
@@ -489,18 +488,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="reviews">
   <div class="wrap">
-    <p class="label rv"><b>04</b> Reviews</p>
+    <p class="label rv">Reviews</p>
     <h2 class="rv">Don't take <span class="it">our word.</span></h2>
     <div class="revs">
       <figure class="rev big rv">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
+                <blockquote>"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
         <figcaption><b>Eden</b><span>Vista Property Visuals</span></figcaption>
       </figure>
       <div class="rev-col">
         <figure class="rev rv d1">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>"Big thanks to Reece and Micaiah for getting my socials and content up to scratch. They started work and <mark>within 6 days I've already had potential clients reaching out</mark> through the new page they set up. Couldn't be happier with the result."</blockquote>
+                    <blockquote>"Big thanks to Reece and Micaiah for getting my socials and content up to scratch. They started work and <mark>within 6 days I've already had potential clients reaching out</mark> through the new page they set up. Couldn't be happier with the result."</blockquote>
           <figcaption><b>James</b><span>TAF Carpentry &amp; Joinery</span></figcaption>
         </figure>
         <figure class="rev partner rv d2">
@@ -517,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div class="wrap meet">
     <div class="meet-photo rv"><img class="me" src="img/reece-meet.jpg" alt="Reece, founder of Prez Digital" width="941" height="1672" style="object-position:50% 28%"></div>
     <div class="meet-text">
-      <p class="label rv"><b>05</b> Meet me</p>
+      <p class="label rv">Meet me</p>
       <h2 class="rv">G'day, I'm <span class="it">Reece.</span></h2>
       <p class="lead rv">I'm young, I grew up on the apps your customers scroll every day, and I know what makes people stop on a post. But I've also done the hard yards. I've worked shifts in the mines and nights behind a bar, so I know what it's like to be flat out all week and still need the business to look the part.</p>
       <p class="lead rv">I've spent the last six years painting murals and large-scale artwork, with a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
@@ -530,12 +527,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="how">
   <div class="wrap">
-    <p class="label rv"><b>06</b> How it works</p>
+    <p class="label rv">How it works</p>
     <h2 class="rv">Three steps. <span class="it">That's it.</span></h2>
     <div class="steps">
-      <div class="step rv"><span class="k">i.</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div>
-      <div class="step rv"><span class="k">ii.</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div>
-      <div class="step rv"><span class="k">iii.</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media we post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div>
+      <div class="step rv"><span class="k">1</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div>
+      <div class="step rv"><span class="k">2</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div>
+      <div class="step rv"><span class="k">3</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media we post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div>
     </div>
   </div>
 </section>
@@ -543,13 +540,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <div class="wrap"><div class="divider rv" aria-hidden="true"><i></i><i></i></div></div>
 
 <section id="plans" style="position:relative;overflow:hidden">
-  <div class="ring spin r" style="width:640px;height:640px;left:-320px;top:220px"></div>
+  
   <div class="wrap">
-    <p class="label rv"><b>07</b> Plans</p>
+    <p class="label rv">Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="plans">
       <div class="plan hot rv">
-        <span class="flag">Most popular</span>
+        <span class="flag">Best value</span>
         <p class="pn">Full Media</p>
         <div class="amt">$990<small> / month</small></div>
         <p class="for">For businesses that want to be everywhere.</p>
@@ -607,12 +604,30 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <div class="free rv" id="free">
   <h2>Try a week <span class="it">free.</span></h2>
   <p>Send us a handful of photos and what's coming up. We'll mock up a full week of posts for your page. If you like it, we'll set it up. If not, no worries, you keep the ideas.</p>
-  <a class="btn" href="#contact">Get my free week <span class="arrow">→</span></a>
+  <form class="form" action="https://formsubmit.co/admin@prez.digital" method="POST">
+    <input type="hidden" name="_subject" value="Free week request (prez.digital)">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://prez.digital/?sent=free#free">
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="two">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Business<input name="business" autocomplete="organization" required></label>
+    </div>
+    <div class="two">
+      <label>Phone or email<input name="contact" autocomplete="email" required></label>
+      <label>Instagram or Facebook<input name="page" placeholder="@yourbusiness"></label>
+    </div>
+    <label>What's coming up? <small>Optional</small><textarea name="coming_up" placeholder="New menu, an event, a job you just finished"></textarea></label>
+    <button class="btn" type="submit">Get my free week <span class="arrow">→</span></button>
+    <small>I'll text or email you within a day to grab your photos.</small>
+  </form>
+  <p class="sent">Got it, thanks. I'll be in touch within a day to grab your photos.</p>
 </div>
 
 <section id="faq">
   <div class="wrap">
-    <p class="label rv"><b>08</b> Questions</p>
+    <p class="label rv">Questions</p>
     <h2 class="rv">Good <span class="it">questions.</span></h2>
     <div class="faq">
       <details class="rv"><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design and captions, and on Full Media the posting too.</p></details>
@@ -627,7 +642,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <section id="advice">
   <div class="wrap">
-    <p class="label rv"><b>09</b> Free advice</p>
+    <p class="label rv">Free advice</p>
     <h2 class="rv">On the <span class="it">house.</span></h2>
     <p class="lead rv">Doing it yourself for now? Start here.</p>
     <div class="tips">
@@ -638,6 +653,25 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <div class="tip rv d1"><span>05</span><b>Reply to everyone.</b><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
       <div class="tip rv d2"><span>06</span><b>End with an ask.</b><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
     </div>
+    <div class="check rv" id="check">
+      <div>
+        <h3>Want me to look at your page?</h3>
+        <p>Drop your Instagram or Facebook and I'll send you 3 fixes within 24 hours. Free, no catch.</p>
+      </div>
+      <div>
+        <form class="form" action="https://formsubmit.co/admin@prez.digital" method="POST">
+          <input type="hidden" name="_subject" value="Free page check (prez.digital)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://prez.digital/?sent=check#check">
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Your page<input name="page" placeholder="@yourbusiness" required></label>
+          <label>Where should I send the fixes?<input name="contact" placeholder="Phone or email" autocomplete="email" required></label>
+          <button class="btn solid" type="submit">Check my page <span class="arrow">→</span></button>
+        </form>
+        <p class="sent">Thanks. Your 3 fixes are on the way within 24 hours.</p>
+      </div>
+    </div>
     <p class="more rv">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
   </div>
 </section>
@@ -645,7 +679,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 <section id="contact">
   <div class="wrap contact-grid">
     <div>
-      <p class="label rv"><b>10</b> Contact</p>
+      <p class="label rv">Contact</p>
       <h2 class="rv">Let's build <span class="it">yours.</span></h2>
       <p class="lead rv">Email, call, text or DM. We usually get back to you the same day.</p>
     </div>
@@ -677,26 +711,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 
 <script>
 (function(){
+  var q=location.search.match(/sent=(free|check)/);
+  if(q){var box=document.getElementById(q[1]);if(box)box.classList.add('is-sent');history.replaceState(null,'',location.pathname+location.hash);}
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
-  // words light up as you scroll
-  var p=document.getElementById('words');
-  var html='';
-  p.childNodes.forEach(function(n){
-    if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(w){html+= /\S/.test(w)?'<span class="dim">'+w+'</span>':w;});}
-    else html+=n.outerHTML;
-  });
-  p.innerHTML=html;
-  var words=p.querySelectorAll('.dim');
-  function lit(){
-    var r=p.getBoundingClientRect(), vh=window.innerHeight;
-    var prog=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.35)));
-    var n=Math.round(prog*words.length);
-    words.forEach(function(w,i){w.style.color=i<n?'var(--text)':''});
-  }
-  window.addEventListener('scroll',lit,{passive:true});lit();
   var st=document.getElementById('sticky'),fr=document.getElementById('free'),ct=document.getElementById('contact');
   function sticky(){var y=window.scrollY>window.innerHeight*0.8;var near=fr.getBoundingClientRect().top<window.innerHeight&&ct.getBoundingClientRect().bottom>0;st.classList.toggle('show',y&&!near)}
   window.addEventListener('scroll',sticky,{passive:true});sticky();
