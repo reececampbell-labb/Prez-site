@@ -58,7 +58,6 @@ a{color:inherit}
 .nav-links a{text-decoration:none}
 .nav-links a:hover{color:var(--text)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--text);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
-.pill:hover{background:var(--blue);color:#fff}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 48px;overflow:hidden;isolation:isolate}
@@ -68,13 +67,23 @@ h1{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(56px,15vw,1
 .hero-foot{margin-top:34px;display:grid;gap:26px;grid-template-columns:1fr;align-items:end}
 .hero-foot p{max-width:30em;color:#cfccc5;font-size:18px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;}
 .btn.solid{background:var(--blue);color:#fff}
 .btn.solid:hover{background:#fff;color:var(--ink)}
 .btn.line{border:1px solid rgba(255,255,255,.25)}
 .btn.line:hover{border-color:#fff}
-.arrow{display:inline-block;transition:transform .2s}
-.btn:hover .arrow{transform:translateX(4px)}
+/* CTA detail: blue signal dot, arrow turns on hover, gives a little on press */
+.btn,.pill{min-height:44px;transition:background .2s,color .2s,border-color .2s,transform .15s cubic-bezier(.23,1,.32,1)}
+.btn:active,.pill:active{transform:scale(.97)}
+.btn:has(.arrow){padding:10px 10px 10px 22px;gap:16px}
+.pill:has(.arrow){padding:6px 6px 6px 14px;gap:10px}
+.arrow{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;transition:background .2s,color .2s}
+.pill .arrow{width:30px;height:30px}
+.arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.btn:hover .arrow svg,.pill:hover .arrow svg{transform:rotate(-45deg)}
+.btn.solid .arrow{background:#fff;color:var(--blue)}
+.btn.solid:hover .arrow,.pill:hover .arrow{background:var(--blue);color:#fff}
+.pill:hover{background:#fff;color:var(--ink)}
 
 
 
@@ -380,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#plans">Plans</a><a href="#advice">Free advice</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-r">
-      <a class="pill" href="#free">Free week <span class="arrow">→</span></a>
+      <a class="pill" href="#free">Free week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -397,7 +406,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <div class="hero-foot">
       <p class="rv d2">Your customers check your page before they ever walk in. We make sure it looks as good as the real thing.</p>
       <div class="ctas rv d3">
-        <a class="btn solid" href="#free">Get a free mock-up week <span class="arrow">→</span></a>
+        <a class="btn solid" href="#free">Get a free mock-up week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="btn line" href="#plans">See plans</a>
       </div>
     </div>
@@ -543,7 +552,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <p class="lead rv">I've spent the last six years painting murals and large-scale artwork, with a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
       <p class="lead rv">When you message Prez, you're talking to me. Not a call centre.</p>
       <div class="facts rv"><span>Newcastle local</span><span>Cert III Visual Arts &amp; Design</span><span>6 years of mural art</span><span>Ex-mines</span><span>Behind the bar</span></div>
-      <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow">→</span></a>
+      <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -642,7 +651,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       <label>Instagram or Facebook<input name="page" placeholder="@yourbusiness"></label>
     </div>
     <label>What's coming up? <small>Optional</small><textarea name="coming_up" placeholder="New menu, an event, a job you just finished"></textarea></label>
-    <button class="btn" type="submit">Get my free week <span class="arrow">→</span></button>
+    <button class="btn" type="submit">Get my free week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
     <small>I'll text or email you within a day to grab your photos.</small>
   </form>
   <p class="sent">Got it, thanks. I'll be in touch within a day to grab your photos.</p>
@@ -690,7 +699,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
           <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Your page<input name="page" placeholder="@yourbusiness" required><span class="err">Please fill this in</span></label>
           <label>Where should I send the fixes?<input name="contact" placeholder="Phone or email" autocomplete="email" required><span class="err">Please fill this in</span></label>
-          <button class="btn solid" type="submit">Check my page <span class="arrow">→</span></button>
+          <button class="btn solid" type="submit">Check my page <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
         </form>
         <p class="sent">Thanks. Your 3 fixes are on the way within 24 hours.</p>
       </div>
@@ -732,7 +741,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <div class="bl-line"></div><img class="biglogo" src="img/logo-white-lg.png" alt="Prez Digital" width="1400" height="273">
   </div>
 </footer>
-<div class="sticky" id="sticky"><a class="btn solid" href="#free">Get a free mock-up week <span class="arrow">→</span></a></div>
+<div class="sticky" id="sticky"><a class="btn solid" href="#free">Get a free mock-up week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
 (function(){
