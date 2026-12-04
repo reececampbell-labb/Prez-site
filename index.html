@@ -562,13 +562,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="period rv" role="group" aria-label="Show prices">
       <button type="button" aria-pressed="true" data-p="m">Monthly</button>
-      <button type="button" aria-pressed="false" data-p="q">Per 3 months</button>
+      <button type="button" aria-pressed="false" data-p="q">Per week</button>
     </div>
     <div class="plans">
       <div class="plan hot rv">
         <span class="flag">Best value</span>
         <p class="pn">Full Media</p>
-        <div class="amt" data-m="$990" data-q="$2,970">$990<small> / month</small></div>
+        <div class="amt" data-m="$990" data-q="$229">$990<small> / month</small></div>
         <p class="for">For businesses that want to be everywhere.</p>
         <ul>
           <li>Stories 5 days a week</li>
@@ -582,7 +582,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
       </div>
       <div class="plan rv d1">
         <p class="pn">Starter</p>
-        <div class="amt" data-m="$419" data-q="$1,257">$419<small> / month</small></div>
+        <div class="amt" data-m="$419" data-q="$97">$419<small> / month</small></div>
         <p class="for">For getting your page active and consistent.</p>
         <ul>
           <li>12 posts a month (3 a week)</li>
@@ -609,7 +609,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     <div class="addons">
       <div class="addon rv">
         <h3><small>Add-on</small>Website</h3>
-        <span class="p amt-a" data-m="$199" data-q="$597">$199<small> / month</small></span>
+        <span class="p amt-a" data-m="$199" data-q="$46">$199<small> / month</small></span>
         <p>Custom designed and built, hosted, with monthly updates. No big upfront cost. 3-month minimum. If you cancel, the domain stays yours and the site comes down.</p>
       </div>
       <div class="addon rv d1">
@@ -756,7 +756,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   pb.forEach(function(b){b.addEventListener('click',function(){
     var q=b.getAttribute('data-p')==='q';
     pb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    document.querySelectorAll('[data-m]').forEach(function(a){a.innerHTML=a.getAttribute(q?'data-q':'data-m')+'<small> / '+(q?'3 months':'month')+'</small>'});
+    document.querySelectorAll('[data-m]').forEach(function(a){a.innerHTML=a.getAttribute(q?'data-q':'data-m')+'<small> / '+(q?'week, billed monthly':'month')+'</small>'});
   })});
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
