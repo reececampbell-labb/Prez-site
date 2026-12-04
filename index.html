@@ -282,11 +282,18 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .check .form input:focus{outline-color:var(--blue)}
 .check .sent{background:#10262f;color:var(--text);margin:0}
 @media (min-width:760px){.check{grid-template-columns:1fr 1fr;align-items:center;padding:40px}}
-.period{margin:40px auto 0;width:max-content;display:flex;padding:4px;gap:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)}
-.period button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:4px;background:none;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
-.period button[aria-pressed=true]{background:var(--text);color:var(--ink)}
-.period+.plans{margin-top:16px}
 .plan .amt{font-variant-numeric:tabular-nums}
+.plan .wk{margin-top:8px;font-size:16px;font-weight:600;color:var(--blue-2)}
+.plan .for{margin-top:12px}
+.inc{margin:-12px 0 24px;font-size:15px}
+.inc summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-weight:600}
+.inc summary::-webkit-details-marker{display:none}
+.inc summary::before{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid currentColor;font-size:11px;font-weight:700;font-style:normal}
+.inc summary:hover{color:var(--text)}
+.inc ul{margin:8px 0 0!important}
+.inc li{font-size:15px}
+.inc p{margin-top:8px;font-size:15px}
+.addon .inc{flex-basis:100%;margin:0}
 /* free week */
 .free{position:relative;overflow:hidden;border-radius:8px;margin:0 20px 0;padding:72px 24px;text-align:center;background:#1a8db1;color:#fff;isolation:isolate}
 .free h2{font-size:clamp(40px,8vw,96px)}
@@ -560,62 +567,58 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
   <div class="wrap">
     <p class="label rv">Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
-    <div class="period rv" role="group" aria-label="Show prices">
-      <button type="button" aria-pressed="true" data-p="m">Monthly</button>
-      <button type="button" aria-pressed="false" data-p="q">Per 3 months</button>
-    </div>
     <div class="plans">
       <div class="plan hot rv">
         <span class="flag">Best value</span>
         <p class="pn">Full Media</p>
-        <div class="amt" data-m="$990" data-q="$2,970">$990<small> / month</small></div>
-        <p class="for">For businesses that want to be everywhere.</p>
+        <div class="amt">$990<small> / month</small></div>
+        <p class="wk">About $229 a week</p>
+        <p class="for">We run your page for you.</p>
         <ul>
+          <li>16 posts a month</li>
           <li>Stories 5 days a week</li>
-          <li>Monthly content plan and results report</li>
-          <li>Weekly Google Business Profile posts</li>
-          <li>Bio and highlight covers set up for you</li>
-          <li>16 posts a month (carousels and photo posts)</li>
           <li>Captions written and posted for you</li>
+          <li>Weekly Google Business Profile posts</li>
         </ul>
+        <details class="inc"><summary>Also included</summary><ul><li>Monthly content plan and results report</li><li>Bio and highlight covers set up for you</li><li>Carousels and photo posts</li></ul></details>
         <a class="btn solid" href="#free">Start with a free week</a>
       </div>
       <div class="plan rv d1">
         <p class="pn">Starter</p>
-        <div class="amt" data-m="$419" data-q="$1,257">$419<small> / month</small></div>
-        <p class="for">For getting your page active and consistent.</p>
+        <div class="amt">$419<small> / month</small></div>
+        <p class="wk">About $97 a week</p>
+        <p class="for">Your page active and consistent.</p>
         <ul>
           <li>12 posts a month (3 a week)</li>
-          <li>Captions written for you</li>
-          <li>Sent to your phone ready to go, you just hit post</li>
+          <li>Sent to your phone with captions, you just hit post</li>
           <li>Monthly check-in</li>
         </ul>
         <a class="btn line" href="#free">Start with a free week</a>
       </div>
       <div class="plan rv d2">
         <p class="pn">Custom</p>
-        <div class="amt word">Your call.</div>
-        <p class="for">Built around what your business actually needs.</p>
+        <div class="amt word">Your call</div>
+        <p class="wk">Priced to fit</p>
+        <p class="for">Built around what your business needs.</p>
         <ul>
           <li>Mix and match any service</li>
-          <li>Content planning and marketing</li>
           <li>Launches, events and campaigns</li>
-          <li>Priced to fit</li>
         </ul>
         <a class="btn line" href="#contact">Let's talk</a>
       </div>
     </div>
-    <p class="terms rv">All plans are month to month after a <b>3-month minimum</b>. Cancel any time after that.</p>
+    <p class="terms rv"><b>3-month minimum</b>, then month to month. Cancel any time after that.</p>
     <div class="addons">
       <div class="addon rv">
         <h3><small>Add-on</small>Website</h3>
-        <span class="p amt-a" data-m="$199" data-q="$597">$199<small> / month</small></span>
-        <p>Custom designed and built, hosted, with monthly updates. No big upfront cost. 3-month minimum. If you cancel, the domain stays yours and the site comes down.</p>
+        <span class="p">$199<small> / month</small></span>
+        <p>Designed, built, hosted and kept up to date. No big upfront cost.</p>
+        <details class="inc"><summary>How it works</summary><p>3-month minimum, then month to month. If you cancel, the domain stays yours and the site comes down.</p></details>
       </div>
       <div class="addon rv d1">
         <h3><small>One-off</small>Single post</h3>
         <span class="p">$40<small> / post</small></span>
-        <p>Need one post for a launch, event or special? Send the photo, we'll design it and write the caption.</p>
+        <p>One post for a launch, event or special, caption included.</p>
       </div>
     </div>
   </div>
@@ -752,12 +755,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
     });
     f.addEventListener('input',function(e){if(e.target.value.trim())e.target.parentNode.classList.remove('bad')});
   });
-  var pb=document.querySelectorAll('.period button');
-  pb.forEach(function(b){b.addEventListener('click',function(){
-    var q=b.getAttribute('data-p')==='q';
-    pb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-    document.querySelectorAll('[data-m]').forEach(function(a){a.innerHTML=a.getAttribute(q?'data-q':'data-m')+'<small> / '+(q?'3 months':'month')+'</small>'});
-  })});
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
