@@ -344,9 +344,22 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .biglogo{width:100%;max-width:1136px;margin-top:14px;opacity:.95}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+/* photos settle in: start zoomed, ease back as they come into view */
+.shot img,.meet-photo img.me,.browser img,.phone .scr>img{transform:scale(1.14);transition:transform 1.6s cubic-bezier(.23,1,.32,1)}
+.rv.in .shot img,.rv.in.meet-photo img.me,.rv.in .browser img,.rv.in .phone .scr>img{transform:scale(1)}
+/* sample posts: zoom on hover or tap */
+.shot{transition:transform .4s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.rv.in .shot:hover img{transform:scale(1.06);transition-duration:.6s}}
+.shot:active{transform:scale(.98)}
+.work figure .cap{transition:color .3s}.work figure:hover .cap{color:var(--ink)}
+/* headline lands once */
+h1.rv{transform:translateY(24px) scale(.94);transform-origin:left bottom;transition-duration:1.1s}
+h1.rv.in{transform:none}
+/* service cards lift slightly on hover */
+@media (hover:hover){.cell,.plan,.tip{transition:opacity .7s cubic-bezier(.23,1,.32,1),border-color .3s,transform .5s cubic-bezier(.23,1,.32,1)}.cell:hover,.plan:hover,.tip:hover{transform:translateY(-4px)}}
 
 @media (min-width:760px){
   .wrap{padding:0 32px}
