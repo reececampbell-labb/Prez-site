@@ -60,7 +60,7 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--text);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 48px;overflow:hidden;isolation:isolate}
+.hero{position:relative;display:flex;align-items:flex-end;padding:168px 0 40px;overflow:hidden;isolation:isolate}
 .eyebrow{font-size:16px;color:var(--mute);margin-bottom:24px}
 h1{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(56px,15vw,190px);line-height:.86;letter-spacing:-.035em}
 
@@ -174,12 +174,16 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* process */
-.steps{margin-top:48px;display:grid;gap:0;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:28px 0;border-bottom:1px solid var(--line)}
+.steps{margin-top:48px;display:grid;gap:16px;padding-bottom:12vh}
+.step{position:sticky;top:calc(104px + var(--i)*22px)}
+.sc{position:relative;display:grid;grid-template-columns:56px 1fr;gap:12px;align-content:start;min-height:240px;padding:32px 28px;border:1px solid var(--line);border-radius:8px;background:var(--card);transform-origin:50% 0;transform:scale(calc(1 - var(--p,0)*.05))}
+.sc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#000;opacity:calc(var(--p,0)*.45);pointer-events:none}
+.step:nth-child(2) .sc{background:#12202a}
+.step:nth-child(3) .sc{background:#10262f;border-color:rgba(92,200,234,.35)}
 .step .k{font-size:30px;font-weight:800;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
 .step h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
 .step p{color:var(--mute);grid-column:2}
-@media (min-width:760px){.step p{grid-column:auto}}
+@media (min-width:760px){.step p{grid-column:auto}.sc{min-height:220px;padding:40px}}
 
 /* work */
 .work{background:var(--paper);color:var(--ink)}
@@ -187,11 +191,10 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 
 .work .lead{color:#55524c}
 .shots{margin-top:44px;display:grid;grid-template-columns:1fr;gap:16px}
-.shot{border-radius:8px;overflow:hidden;background:#ddd;aspect-ratio:4/5}
+.shot{display:block;width:100%;border:0;padding:0;font:inherit;cursor:zoom-in;border-radius:8px;overflow:hidden;background:#ddd;aspect-ratio:4/5}
 .shot img{width:100%;height:100%;object-fit:cover}
 .cap{font-size:14px;color:#6b685f;margin-top:10px}
 
-.feed-h{margin-top:64px;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
 .ba{margin-top:72px;display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
 .ba-txt h3{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .ba-txt p{margin-top:16px;color:#6b685f;font-size:17px;line-height:1.55;max-width:26em}
@@ -204,11 +207,6 @@ h2{font-weight:800;font-variation-settings:"wdth" 88;font-size:clamp(38px,7.5vw,
 .ba-tag.l{left:12px}.ba-tag.r{right:12px;background:#24A4CC}
 .ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
 @media(max-width:760px){.ba{grid-template-columns:1fr;gap:24px}.ba-frame{max-width:340px;width:100%;margin:0 auto}}
-.feed{margin-top:16px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.feed img{flex:none;width:min(46vw,220px);aspect-ratio:9/16;object-fit:cover;border-radius:8px;scroll-snap-align:start;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.feed img:nth-child(2){border-radius:8px 0 0 8px;margin-right:-12px}
-.feed img:nth-child(3){border-radius:0;margin-right:-12px}
-.feed img:nth-child(4){border-radius:0 8px 8px 0}
 
 .tips{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
 .tip{padding:26px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)}
@@ -354,17 +352,82 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .shot{transition:transform .4s cubic-bezier(.23,1,.32,1)}
 @media (hover:hover){.rv.in .shot:hover img{transform:scale(1.06);transition-duration:.6s}}
 .shot:active{transform:scale(.98)}
-.work figure .cap{transition:color .3s}.work figure:hover .cap{color:var(--ink)}
+
 /* headline lands once */
 h1.rv{transform:translateY(24px) scale(.94);transform-origin:left bottom;transition-duration:1.1s}
 h1.rv.in{transform:none}
 /* service cards lift slightly on hover */
 @media (hover:hover){.cell,.plan,.tip{transition:opacity .7s cubic-bezier(.23,1,.32,1),border-color .3s,transform .5s cubic-bezier(.23,1,.32,1)}.cell:hover,.plan:hover,.tip:hover{transform:translateY(-4px)}}
 
+
+/* sample post rows under the hero: slide opposite ways as you scroll */
+.strip{display:grid;gap:12px;overflow:hidden;padding-top:4px}
+.row{display:flex;gap:12px;width:max-content;will-change:transform}
+.row:first-child{padding-left:max(20px,calc((100vw - 1200px)/2 + 20px))}
+@media (min-width:760px){.row:first-child{padding-left:max(32px,calc((100vw - 1200px)/2 + 32px))}}
+.post{flex:none;width:clamp(150px,40vw,272px);aspect-ratio:4/5;border:0;padding:0;border-radius:8px;overflow:hidden;background:#1a1c20;cursor:zoom-in;clip-path:inset(100% 0 0 0 round 8px);transition:clip-path 1.1s cubic-bezier(.23,1,.32,1),transform .15s cubic-bezier(.23,1,.32,1)}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.strip.in .post{clip-path:inset(0 0 0 0 round 8px)}
+.row .post:nth-child(2){transition-delay:.06s}.row .post:nth-child(3){transition-delay:.12s}.row .post:nth-child(4){transition-delay:.18s}.row .post:nth-child(5){transition-delay:.24s}.row .post:nth-child(n+6){transition-delay:.3s}
+.row+.row .post{transition-delay:.1s}.row+.row .post:nth-child(2){transition-delay:.16s}.row+.row .post:nth-child(3){transition-delay:.22s}.row+.row .post:nth-child(n+4){transition-delay:.28s}
+@media (hover:hover){.post:hover img{transform:scale(1.05)}}
+.post:active{transform:scale(.97)}
+.strip-note{margin-top:16px;font-size:14px;color:var(--mute)}
+
+/* headlines rise line by line from behind a mask */
+.split.rv,.split.rv.in{opacity:1;transform:none}
+.split .ln{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .16em;margin:-.12em -.04em -.16em}
+.split .wd{display:inline-block;transform:translateY(112%);transition:transform 1s cubic-bezier(.23,1,.32,1)}
+.split.in .wd{transform:none}
+
+/* photos wipe open as they arrive */
+.work .shot{clip-path:inset(100% 0 0 0 round 8px);transition:clip-path 1.1s cubic-bezier(.23,1,.32,1),transform .4s cubic-bezier(.23,1,.32,1)}
+.work .rv.in .shot{clip-path:inset(0 0 0 0 round 8px)}
+.meet-photo img.me{clip-path:inset(100% 0 0 0);transition:transform 1.6s cubic-bezier(.23,1,.32,1),clip-path 1.2s cubic-bezier(.23,1,.32,1) .1s}
+.meet-photo.in img.me{clip-path:inset(0 0 0 0)}
+
+/* the page itself shifts from dark to paper and back around the work section */
+@property --wt{syntax:'<color>';inherits:true;initial-value:#111214}
+@property --wl{syntax:'<color>';inherits:true;initial-value:#14708c}
+@property --wd{syntax:'<color>';inherits:true;initial-value:#55524c}
+@property --wc{syntax:'<color>';inherits:true;initial-value:#6b685f}
+@supports (background:color-mix(in srgb,red,blue)){
+  body{background:color-mix(in srgb,var(--paper) calc(var(--m,0)*100%),var(--bg))}
+  .work{background:transparent;--wt:var(--ink);--wl:#14708c;--wd:#55524c;--wc:#6b685f;color:var(--wt);transition:--wt .5s,--wl .5s,--wd .5s,--wc .5s}
+  .work:not(.lit){--wt:var(--text);--wl:var(--blue);--wd:#bfbcb5;--wc:var(--mute)}
+  .work .label{color:var(--wl)}
+  .work .lead{color:var(--wd)}
+  .work .cap,.work .ba-txt p{color:var(--wc)}
+}
+
+/* tap a post: open it big with the caption we'd write */
+.lb{border:0;padding:0;margin:auto;background:transparent;color:var(--text);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:visible}
+.lb::backdrop{background:rgba(6,7,8,.88)}
+.lb[open] .lb-in{animation:lbin .4s cubic-bezier(.23,1,.32,1)}
+.lb[open]::backdrop{animation:lbfade .3s ease-out}
+@keyframes lbin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes lbfade{from{opacity:0}}
+.lb-in{position:relative;display:grid;grid-template-columns:1fr;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.lb-img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0e1013}
+.lb-side{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px}
+.lb-who{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;line-height:1.2}
+.lb-who small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.lb-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-size:15px;font-weight:800}
+.lb-cap{font-size:15px;line-height:1.6;color:#d9d6cf}
+.lb-cap b{color:var(--text);margin-right:6px}
+.lb-note{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.lb-x{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(11,12,14,.78);color:#fff;cursor:pointer}
+.lb-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+@media (min-width:760px){
+  .lb-in{grid-template-columns:auto 340px;width:auto;overflow:hidden}
+  .lb-img{width:auto;height:min(82dvh,720px)}
+  .lb-side{padding:24px;overflow:auto}
+}
+
 @media (min-width:760px){
   .wrap{padding:0 32px}
   .nav-links{display:flex}
-  .hero{padding-bottom:64px}
+  .hero{padding:200px 0 56px}
   .hero-foot{grid-template-columns:1.2fr 1fr}
   .hero-foot .ctas{justify-content:flex-end}
   .bento{grid-template-columns:repeat(6,1fr)}
@@ -375,7 +438,7 @@ h1.rv.in{transform:none}
   .cell.acct{grid-column:span 2;align-self:start}
   .cell.web{grid-column:span 4;grid-row:span 2;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
   .cell.web .mock{margin-top:0}
-  .step{grid-template-columns:120px 1fr 1fr;align-items:baseline}
+  .sc{grid-template-columns:120px 1fr 1fr;align-items:baseline}
   .step .k{font-size:44px}
   .shots{grid-template-columns:repeat(3,1fr)}
   .plans{grid-template-columns:repeat(3,1fr)}
@@ -388,6 +451,8 @@ h1.rv.in{transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
+  .split .wd{transform:none}
+  .post,.work .shot,.meet-photo img.me{clip-path:none}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Prez Digital","url":"https://prez.digital/","email":"admin@prez.digital","telephone":"+61415390241","areaServed":["Newcastle NSW","Hunter Region NSW","Lake Macquarie NSW"],"address":{"@type":"PostalAddress","addressLocality":"Newcastle","addressRegion":"NSW","addressCountry":"AU"},"sameAs":["https://www.instagram.com/prez.digital/"],"description":"Social media, content and websites for Newcastle and Hunter businesses."}</script>
@@ -411,7 +476,6 @@ h1.rv.in{transform:none}
 
 <header class="hero" id="top">
     <div class="bars-deco hero-bars" aria-hidden="true"><i class="bb" style="width:46%"></i><i class="bb" style="width:30%;margin-left:48%"></i></div>
-  <div class="bars-deco hero-bars2" aria-hidden="true"><i class="gb" style="width:58%;margin-left:30%"></i><i class="gb thin" style="width:44%;margin-left:12%"></i></div>
 
   <div class="wrap" style="width:100%">
     <p class="eyebrow rv">Social media &middot; Content &middot; Websites</p>
@@ -427,6 +491,11 @@ h1.rv.in{transform:none}
 </header>
 
 <main id="main">
+<div class="strip wipe" aria-label="Sample posts">
+  <div class="row"><button class="post" type="button" data-post="pub"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675"></button><button class="post" type="button" data-post="realestate"><img src="img/post-realestate-sm.jpg" alt="Sample real estate post: open Saturday, 10 to 10:30am" width="540" height="675"></button><button class="post" type="button" data-post="carpenter"><img src="img/post-carpenter-sm.jpg" alt="Sample carpenter post: day 3, joists are in" width="540" height="675"></button><button class="post" type="button" data-post="dealer"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button><button class="post" type="button" data-post="bakery"><img src="img/post-bakery-sm.jpg" alt="Sample bakery post: out of the oven at 7, usually gone by 10" width="540" height="675"></button><button class="post" type="button" data-post="salon"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="pub" tabindex="-1" aria-hidden="true"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675"></button><button class="post" type="button" data-post="realestate" tabindex="-1" aria-hidden="true"><img src="img/post-realestate-sm.jpg" alt="Sample real estate post: open Saturday, 10 to 10:30am" width="540" height="675"></button></div>
+  <div class="row" aria-hidden="true"><button class="post" type="button" data-post="salon" tabindex="-1" aria-hidden="true"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="dealer" tabindex="-1" aria-hidden="true"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button><button class="post" type="button" data-post="pub" tabindex="-1" aria-hidden="true"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675"></button><button class="post" type="button" data-post="bakery" tabindex="-1" aria-hidden="true"><img src="img/post-bakery-sm.jpg" alt="Sample bakery post: out of the oven at 7, usually gone by 10" width="540" height="675"></button><button class="post" type="button" data-post="realestate" tabindex="-1" aria-hidden="true"><img src="img/post-realestate-sm.jpg" alt="Sample real estate post: open Saturday, 10 to 10:30am" width="540" height="675"></button><button class="post" type="button" data-post="carpenter" tabindex="-1" aria-hidden="true"><img src="img/post-carpenter-sm.jpg" alt="Sample carpenter post: day 3, joists are in" width="540" height="675"></button><button class="post" type="button" data-post="salon" tabindex="-1" aria-hidden="true"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="dealer" tabindex="-1" aria-hidden="true"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button></div>
+</div>
+<p class="strip-note wrap">Sample posts we designed for local businesses. Tap one to read the caption.</p>
 <section class="statement" style="position:relative;overflow:hidden">
   
   <div class="wrap">
@@ -504,9 +573,9 @@ h1.rv.in{transform:none}
     <h2 class="rv">Made to <span class="it">stop the scroll.</span></h2>
     <p class="lead rv">Sample posts we designed for different kinds of local business.</p>
     <div class="shots">
-      <figure class="rv"><div class="shot"><img src="img/post-barber.jpg" alt="Sample barber post" width="720" height="900"></div><figcaption class="cap">Barber, weekend bookings</figcaption></figure>
-      <figure class="rv d1"><div class="shot"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></div><figcaption class="cap">Gym, challenge launch</figcaption></figure>
-      <figure class="rv d2"><div class="shot"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></div><figcaption class="cap">Florist, delivery promo</figcaption></figure>
+      <figure class="rv"><button class="shot" type="button" data-post="barber"><img src="img/post-barber.jpg" alt="Sample barber post" width="720" height="900"></button><figcaption class="cap">Barber, weekend bookings</figcaption></figure>
+      <figure class="rv d1"><button class="shot" type="button" data-post="gym"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></button><figcaption class="cap">Gym, challenge launch</figcaption></figure>
+      <figure class="rv d2"><button class="shot" type="button" data-post="florist"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></button><figcaption class="cap">Florist, delivery promo</figcaption></figure>
     </div>
     <div class="ba rv">
       <div class="ba-txt"><h3>Before <span class="it">&amp; after.</span></h3><p>A sample makeover for a local barber. Same shop, same chairs. The difference is a real brand, posts with a reason to book, and a page that looks open. Drag to compare.</p></div>
@@ -517,16 +586,6 @@ h1.rv.in{transform:none}
         <div class="ba-line"><i>&harr;</i></div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
       </div>
-    </div>
-    <h3 class="feed-h rv">From our own feed</h3>
-    <div class="feed rv">
-      <img src="img/feed-presence.jpg" alt="Presence, by design story" width="540" height="960">
-      <img src="img/feed-cover1.jpg" alt="Pinned cover, part 1" width="540" height="960">
-      <img src="img/feed-cover2.jpg" alt="Pinned cover, part 2" width="540" height="960">
-      <img src="img/feed-cover3.jpg" alt="Pinned cover, part 3" width="540" height="960">
-      <img src="img/feed-waves.jpg" alt="Be there story, waves" width="540" height="960">
-      <img src="img/feed-echo.jpg" alt="Be there story, echo" width="540" height="960">
-      <img src="img/feed-proverbs.jpg" alt="Proverbs 22:29 story" width="540" height="960">
     </div>
   </div>
 </section>
@@ -575,9 +634,9 @@ h1.rv.in{transform:none}
     <p class="label rv">How it works</p>
     <h2 class="rv">Three steps. <span class="it">That's it.</span></h2>
     <div class="steps">
-      <div class="step rv"><span class="k">1</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div>
-      <div class="step rv"><span class="k">2</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div>
-      <div class="step rv"><span class="k">3</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media we post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div>
+      <div class="step" style="--i:0"><div class="sc"><span class="k">1</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div></div>
+      <div class="step" style="--i:1"><div class="sc"><span class="k">2</span><h3>We design it</h3><p>Posts, stories and captions, planned out and built to match your brand.</p></div></div>
+      <div class="step" style="--i:2"><div class="sc"><span class="k">3</span><h3>You OK it, it goes live</h3><p>Nothing posts until you've seen it. On Full Media we post it to Facebook and Instagram for you. On Starter it lands on your phone ready to post.</p></div></div>
     </div>
   </div>
 </section>
@@ -754,6 +813,17 @@ h1.rv.in{transform:none}
     <div class="bl-line"></div><img class="biglogo" src="img/logo-white-lg.png" alt="Prez Digital" width="1400" height="273">
   </div>
 </footer>
+<dialog class="lb" id="lb" aria-label="Sample post">
+  <div class="lb-in">
+    <button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img class="lb-img" src="" alt="" width="1080" height="1350">
+    <div class="lb-side">
+      <div class="lb-who"><span class="lb-av"></span><span><span class="lb-h"></span><small class="lb-loc"></small></span></div>
+      <p class="lb-cap"><b class="lb-h2"></b><span class="lb-t"></span></p>
+      <p class="lb-note">Sample post for a made-up business, written the way we'd write yours.</p>
+    </div>
+  </div>
+</dialog>
 <div class="sticky" id="sticky"><a class="btn solid" href="#free">Get a free mock-up week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
@@ -777,7 +847,7 @@ h1.rv.in{transform:none}
     });
     f.addEventListener('input',function(e){if(e.target.value.trim())e.target.parentNode.classList.remove('bad')});
   });
-  var els=document.querySelectorAll('.rv');
+  var els=document.querySelectorAll('.rv,.wipe');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
@@ -789,5 +859,92 @@ h1.rv.in{transform:none}
 <script>(function(){var f=document.getElementById('ba');if(!f)return;var r=f.querySelector('input');function u(){f.style.setProperty('--x',r.value+'%')}r.addEventListener('input',u);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();var t=0,s=performance.now();(function a(n){t=(n-s)/1400;if(t<1&&r.dataset.touched!=='1'){r.value=50+30*Math.sin(t*Math.PI*2)*(1-t);u();requestAnimationFrame(a)}else if(r.dataset.touched!=='1'){r.value=50;u()}})(s)}},{threshold:.6});o.observe(f)}
 r.addEventListener('pointerdown',function(){r.dataset.touched='1'})})();</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* headlines: wrap each word in a mask, stagger by line */
+  var heads=document.querySelectorAll('h1.rv,h2.rv');
+  heads.forEach(function(h){
+    (function walk(n){
+      Array.prototype.slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var f=document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(t){
+            if(!t)return;
+            if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
+            var o=document.createElement('span'),i=document.createElement('span');o.className='ln';i.className='wd';i.textContent=t;o.appendChild(i);f.appendChild(o);
+          });
+          n.replaceChild(f,c);
+        }else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}
+      });
+    })(h);
+    h.classList.add('split');
+  });
+  function lines(){heads.forEach(function(h){var top=null,l=-1,base=h.tagName==='H1'?.1:0;h.querySelectorAll('.ln').forEach(function(o){var t=o.offsetTop;if(top===null||Math.abs(t-top)>6){l++;top=t}o.firstChild.style.transitionDelay=(base+l*.1)+'s'})})}
+  lines();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lines);
+
+  /* post rows: move opposite ways, tied to scroll, with a little easing */
+  var strip=document.querySelector('.strip');
+  if(strip){
+    var rows=strip.querySelectorAll('.row'),travel=0,cur=0,tgt=0,raf=0;
+    var measure=function(){var vw=innerWidth;travel=Math.max(0,Math.min(rows[0].scrollWidth-vw,vw*(vw<760?.6:.32)))};
+    var prog=function(){var r=strip.getBoundingClientRect();return Math.min(1,Math.max(0,scrollY/(r.top+scrollY+r.height)))};
+    var apply=function(p){rows[0].style.transform='translate3d('+(-p*travel).toFixed(1)+'px,0,0)';rows[1].style.transform='translate3d('+(-travel+p*travel).toFixed(1)+'px,0,0)'};
+    var tick=function(){cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.0004)cur=tgt;apply(cur);raf=cur!==tgt?requestAnimationFrame(tick):0};
+    measure();cur=tgt=reduce?.5:prog();apply(cur);
+    if(!reduce)addEventListener('scroll',function(){tgt=prog();if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+    addEventListener('resize',function(){measure();tgt=reduce?.5:prog();cur=tgt;apply(cur)});
+  }
+
+  /* background: dark -> paper -> dark around the work section */
+  var work=document.getElementById('work'),lastM=-1;
+  function shade(){
+    var r=work.getBoundingClientRect(),vh=innerHeight;
+    var a=Math.min(1,Math.max(0,(vh-r.top)/(vh*.5))),b=Math.min(1,Math.max(0,(r.bottom-vh*.25)/(vh*.5)));
+    var m=Math.round(Math.min(a,b)*1000)/1000;
+    if(m!==lastM){lastM=m;document.body.style.setProperty('--m',m);work.classList.toggle('lit',m>.5)}
+  }
+  if(work){addEventListener('scroll',shade,{passive:true});addEventListener('resize',shade);shade()}
+
+  /* how it works: earlier cards sink back as the next one stacks on top */
+  var steps=Array.prototype.slice.call(document.querySelectorAll('.step'));
+  function stack(){
+    for(var i=0;i<steps.length-1;i++){
+      var a=steps[i].getBoundingClientRect(),b=steps[i+1].getBoundingClientRect();
+      var p=Math.min(1,Math.max(0,1-(b.top-a.top)/a.height));
+      steps[i].firstElementChild.style.setProperty('--p',p.toFixed(3));
+    }
+  }
+  if(steps.length&&!reduce){addEventListener('scroll',stack,{passive:true});addEventListener('resize',stack);stack()}
+
+  /* lightbox */
+  var D={
+    pub:{n:'kingfisherhotel',l:'Hamilton, NSW',c:'#123b2c',t:"Knock-off drinks sorted. $6 schooners of anything on tap, every Friday from 4 till 6. Kitchen opens at 5:30 if you're staying for a feed. See you in the beer garden."},
+    realestate:{n:'harlowreidproperty',l:'Hamilton, NSW',c:'#1d2d44',t:"Open this Saturday, 10 to 10:30am. Four bedrooms, a north-facing backyard and a five minute walk to Beaumont Street. Can't make it? Send us a message and we'll show you through during the week."},
+    carpenter:{n:'kerrbuiltcarpentry',l:'Adamstown, NSW',c:'#b35f27',t:"Day 3 on this deck in Adamstown. Frame's level, joists are in, and the spotted gum goes down Monday. We're booking decks for February now, flick us a message for a quote."},
+    dealer:{n:'redgummotors',l:'Cardiff, NSW',c:'#9c1f1a',t:"Just in: 1988 Hilux single cab 4x4 with the tray and bull bar. Two owners, full service history, and it still drives the way it should. $18,990 drive away. Come down for a test drive any day this week."},
+    bakery:{n:'wrenbakehouse',l:'Merewether, NSW',c:'#6b4a2e',t:"Seeded sourdough comes out of the oven at 7 and it's usually gone by 10. Want one kept aside? Message us before 8 and we'll leave it at the counter with your name on it."},
+    salon:{n:'marlowhair',l:'Merewether, NSW',c:'#2b2b2b',t:"Soft balayage by Tash. We kept her natural root and blended the blonde through the lengths, so it grows out without a hard line. Tash has two spots left before Christmas, book through the link in our bio."},
+    barber:{n:'fadeandco',l:'Newcastle, NSW',c:'#e8452c',img:'img/post-barber.jpg',t:"Walk-ins Saturday 8 till 2. Can't wait around? Book a time through the link in our bio and you'll be in and out before the footy."},
+    gym:{n:'graftstrengthco',l:'Newcastle, NSW',c:'#7a8f12',img:'img/post-gym.jpg',t:"Our 6 week strength challenge starts Monday. Three coached sessions a week, a lift test at the start and the end, and a crew that keeps you turning up. 12 spots left, DM us IN to join."},
+    florist:{n:'wildstemflorist',l:'Newcastle, NSW',c:'#5a1f22',img:'img/post-roses-v2.jpg',t:"Order by 12 and we'll have it at their door today. Fresh stems that last the week, wrapped up and delivered across Newcastle and Lake Mac."}
+  };
+  var lb=document.getElementById('lb');
+  if(lb&&lb.showModal){
+    var q=function(c){return lb.querySelector(c)};
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('[data-post]');if(!b)return;var d=D[b.getAttribute('data-post')];if(!d)return;
+      var im=q('.lb-img');im.src=d.img||('img/post-'+b.getAttribute('data-post')+'.jpg');im.alt=(b.querySelector('img')||{}).alt||'';
+      q('.lb-h').textContent=d.n;q('.lb-h2').textContent=d.n;q('.lb-loc').textContent=d.l;q('.lb-t').textContent=d.t;
+      var av=q('.lb-av');av.textContent=d.n.charAt(0).toUpperCase();av.style.background=d.c;
+      lb.showModal();document.documentElement.style.overflow='hidden';
+    });
+    lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+    q('.lb-x').addEventListener('click',function(){lb.close()});
+    lb.addEventListener('close',function(){document.documentElement.style.overflow=''});
+  }
+})();
+</script>
 </body>
 </html>
