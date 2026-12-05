@@ -451,7 +451,7 @@ h1.rv.in{transform:none}
   .cell.big .phone{width:100%;margin:0}
   .cell.wide{grid-column:span 3}
   .cell.acct{grid-column:span 2;align-self:start}
-  .cell.web{grid-column:span 4;grid-row:span 2;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
+  .cell.web{grid-column:span 6;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
   .cell.web .mock{margin-top:0}
   .sc{grid-template-columns:120px 1fr 1fr;align-items:baseline}
   .step .k{font-size:44px}
@@ -468,6 +468,27 @@ h1.rv.in{transform:none}
   html{scroll-behavior:auto}
   .split .wd{transform:none}
   .post,.work .shot,.meet-photo img.me{clip-path:none}
+}
+
+/* services: two flat sample posts in the first box (tap opens the caption) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo button{display:block;border:0;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#0e1013;cursor:zoom-in}
+.duo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.duo button:hover img{transform:scale(1.03)}}
+.duo .d3{display:none}
+.cell h3{text-wrap:balance}
+@media (min-width:760px){.mock.cal{max-width:360px}}
+@media (min-width:760px){.cell.big{grid-column:span 6;grid-row:auto;grid-template-columns:1fr 1.25fr;min-height:0}.bento .cell:not(.big):not(.web){grid-column:span 3}.duo{grid-template-columns:repeat(3,1fr);gap:12px}.duo .d3{display:block}}
+/* Eden's review: the result line first, the whole message one tap away */
+.rev-more{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--blue-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rev .long,.rev.open .short,.rev.open .rev-more{display:none}
+.rev.open .long{display:block}
+@media (min-width:760px){.rev .short,.rev .rev-more{display:none}.rev .long{display:block}}
+/* work posts: swipe row on phone instead of three full-width posts */
+@media (max-width:759px){
+  .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px -20px 0;padding:0 20px 4px;scroll-padding-left:20px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots figure{flex:0 0 78%;scroll-snap-align:start}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Prez Digital","url":"https://prez.digital/","email":"admin@prez.digital","telephone":"+61415390241","areaServed":["Newcastle NSW","Hunter Region NSW","Lake Macquarie NSW"],"address":{"@type":"PostalAddress","addressLocality":"Newcastle","addressRegion":"NSW","addressCountry":"AU"},"sameAs":["https://www.instagram.com/prez.digital/"],"description":"Social media, content and websites for Newcastle and Hunter businesses."}</script>
@@ -511,43 +532,20 @@ h1.rv.in{transform:none}
   <div class="row" aria-hidden="true"><button class="post" type="button" data-post="salon" tabindex="-1" aria-hidden="true"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="dealer" tabindex="-1" aria-hidden="true"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button><button class="post" type="button" data-post="pub" tabindex="-1" aria-hidden="true"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675"></button><button class="post" type="button" data-post="bakery" tabindex="-1" aria-hidden="true"><img src="img/post-bakery-sm.jpg" alt="Sample bakery post: out of the oven at 7, usually gone by 10" width="540" height="675"></button><button class="post" type="button" data-post="realestate" tabindex="-1" aria-hidden="true"><img src="img/post-realestate-sm.jpg" alt="Sample real estate post: open Saturday, 10 to 10:30am" width="540" height="675"></button><button class="post" type="button" data-post="carpenter" tabindex="-1" aria-hidden="true"><img src="img/post-carpenter-sm.jpg" alt="Sample carpenter post: day 3, joists are in" width="540" height="675"></button><button class="post" type="button" data-post="salon" tabindex="-1" aria-hidden="true"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="dealer" tabindex="-1" aria-hidden="true"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button></div>
 </div>
 <p class="strip-note wrap">Sample posts we designed for local businesses. Tap one to read the caption.</p>
-<section class="statement" style="position:relative;overflow:hidden">
-  
-  <div class="wrap">
-    <p class="label rv">Why it matters</p>
-    <p id="words">Modern customers. Modern <span class="it">marketing.</span></p>
-    <div class="why">
-      <div class="rv"><b>They check you first.</b><p>Before anyone calls, books or walks in, they look you up. Your page is your first impression.</p></div>
-      <div class="rv d1"><b>Quiet looks closed.</b><p>A page that hasn't posted in weeks makes people wonder if you're still open.</p></div>
-      <div class="rv d2"><b>Seen means chosen.</b><p>The business that shows up in the feed every week is the one people remember when they need it.</p></div>
-    </div>
-  </div>
-</section>
 
-<section id="services" style="padding-top:0">
+
+<section id="services">
   <div class="wrap">
     <p class="label rv">What we do</p>
     <h2 class="rv">Everything your page needs, <span class="it">nothing it doesn't.</span></h2>
     <div class="bento">
       <article class="cell big rv">
-                <div>
+        <div>
           <span class="n">01</span>
           <h3>Content that looks <span class="it">like you.</span></h3>
           <p>Posts and stories made from your own photos, with captions written in your voice. A look that's yours, not a template every other business is using.</p>
-          <div class="tags"><span>Posts</span><span>Stories</span><span>Captions</span><span>Scheduling</span></div>
         </div>
-        <div class="phone" aria-hidden="true"><div class="scr">
-          <div class="ig"><i class="ring-ig"><img class="pfp" src="img/pfp-daybreak.png" alt="" width="200" height="200"></i><span>daybreakcoffee<small>Newcastle, NSW</small></span><svg class="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
-          <img src="img/post-coffee.jpg" alt="" width="720" height="900">
-          <div class="acts">
-            <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M20.7 12a8.7 8.7 0 1 1-4-7.3A8.7 8.7 0 0 1 20.7 12z M20.7 12l1 6.3-5.4-2.1" fill="none" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M22 3 9.2 10.1M22 3l-7 18-4.1-8.4L2 8.6z" fill="none" stroke-linejoin="round"/></svg>
-            <svg class="save" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1z" fill="none" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="likes"><b>128 likes</b></div>
-          <div class="cap2"><b>daybreakcoffee</b> The oat honey latte is here. Doors open 6:30.<i></i></div>
-        </div></div>
+        <div class="duo"><button type="button" data-post="carpenter"><img src="img/post-carpenter-sm.jpg" alt="Sample carpenter post: day 3, joists are in" width="540" height="675" loading="lazy"></button><button type="button" data-post="salon"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675" loading="lazy"></button><button class="d3" type="button" data-post="bakery"><img src="img/post-bakery-sm.jpg" alt="Sample bakery post: out of the oven at 7, usually gone by 10" width="540" height="675" loading="lazy"></button></div>
       </article>
       <article class="cell rv d1">
         <span class="n">02</span>
@@ -557,9 +555,8 @@ h1.rv.in{transform:none}
       </article>
       <article class="cell rv d2">
         <span class="n">03</span>
-        <h3>Marketing</h3>
-        <p>Launches, offers, events and promos that get people through the door.</p>
-        <div class="mock bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Google Business Profile</h3>
+        <p>A fresh post on your Google listing every week, so you look open when people find you on Maps.</p>
       </article>
       <article class="cell web rv d1">
         <div><span class="n">04</span>
@@ -567,16 +564,6 @@ h1.rv.in{transform:none}
         <p>Designed, built, hosted and looked after every month. Here's a sample we designed for a café.</p>
         </div>
         <div class="mock browser" aria-hidden="true"><div class="bar"><b></b><b></b><b></b><span>yourbusiness.com.au</span></div><img src="img/sample-site-v2.jpg" alt="" width="960" height="600"></div>
-      </article>
-      <article class="cell rv">
-        <span class="n">05</span>
-        <h3>Custom <span class="it">packs</span></h3>
-        <p>Need something different? We build a pack around your business.</p>
-      </article>
-      <article class="cell rv d1">
-        <span class="n">06</span>
-        <h3>Branding</h3>
-        <p>Colours, fonts and a feed that all feel like one business.</p>
       </article>
     </div>
   </div>
@@ -611,7 +598,9 @@ h1.rv.in{transform:none}
     <h2 class="rv">Don't take <span class="it">our word.</span></h2>
     <div class="revs">
       <figure class="rev big rv">
-                <blockquote>"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
+                <blockquote class="short">"&hellip;I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago."</blockquote>
+        <blockquote class="long">"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
+        <button class="rev-more" type="button">Read the full review</button>
         <figcaption><b>Eden</b><span>Vista Property Visuals</span></figcaption>
       </figure>
       <div class="rev-col">
@@ -638,7 +627,6 @@ h1.rv.in{transform:none}
       <p class="lead rv">I'm young, I grew up on the apps your customers scroll every day, and I know what makes people stop on a post. But I've also done the hard yards. I've worked shifts in the mines and nights behind a bar, so I know what it's like to be flat out all week and still need the business to look the part.</p>
       <p class="lead rv">I've spent the last six years painting murals and large-scale artwork, with a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
       <p class="lead rv">When you message Prez, you're talking to me. Not a call centre.</p>
-      <div class="facts rv"><span>Newcastle local</span><span>Cert III Visual Arts &amp; Design</span><span>6 years of mural art</span><span>Ex-mines</span><span>Behind the bar</span></div>
       <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
@@ -655,8 +643,6 @@ h1.rv.in{transform:none}
     </div>
   </div>
 </section>
-
-<div class="wrap"><div class="divider rv" aria-hidden="true"><i></i><i></i></div></div>
 
 <section id="plans" style="position:relative;overflow:hidden">
   
@@ -763,15 +749,6 @@ h1.rv.in{transform:none}
   <div class="wrap">
     <p class="label rv">Free advice</p>
     <h2 class="rv">On the <span class="it">house.</span></h2>
-    <p class="lead rv">Doing it yourself for now? Start here.</p>
-    <div class="tips">
-      <div class="tip rv"><span>01</span><b>Post your real work.</b><p>Your own photos beat stock every time. People want to see you, your space and what you actually do.</p></div>
-      <div class="tip rv d1"><span>02</span><b>Consistent beats constant.</b><p>Three good posts a week, every week, does more than ten in a burst and then nothing for a month.</p></div>
-      <div class="tip rv d2"><span>03</span><b>Win the first second.</b><p>Lead with your best photo and a short line. If the first glance doesn't stop the scroll, nothing else gets seen.</p></div>
-      <div class="tip rv"><span>04</span><b>Fix your bio.</b><p>What you do, where you are, and how to book. If it takes more than five seconds to work out, rewrite it.</p></div>
-      <div class="tip rv d1"><span>05</span><b>Reply to everyone.</b><p>Every comment and DM, within a day. It shows you're open, and the algorithm notices too.</p></div>
-      <div class="tip rv d2"><span>06</span><b>End with an ask.</b><p>Book now, call us, link in bio. Tell people the next step or they won't take it.</p></div>
-    </div>
     <div class="check rv" id="check">
       <div>
         <h3>Want me to look at your page?</h3>
@@ -791,7 +768,7 @@ h1.rv.in{transform:none}
         <p class="sent">Thanks. Your 3 fixes are on the way within 24 hours.</p>
       </div>
     </div>
-    <p class="more rv">More tips on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
+    <p class="more rv">Follow along on <a href="https://instagram.com/prez.digital" target="_blank" rel="noopener">@prez.digital</a></p>
   </div>
 </section>
 
@@ -961,5 +938,6 @@ r.addEventListener('pointerdown',function(){r.dataset.touched='1'})})();</script
   }
 })();
 </script>
+<script>document.querySelectorAll('.rev-more').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('.rev');f.classList.add('open');var q=f.querySelector('.long');if(q){q.setAttribute('tabindex','-1');q.focus({preventScroll:true})}})});</script>
 </body>
 </html>
