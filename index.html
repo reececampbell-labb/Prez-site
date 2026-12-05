@@ -418,6 +418,14 @@ h1.rv.in{transform:none}
 .lb-note{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .lb-x{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(11,12,14,.78);color:#fff;cursor:pointer}
 .lb-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+/* phone: Instagram order (name row on top, then the post, then the caption) so the close button never sits on the post */
+@media (max-width:759px){
+  .lb-side{display:contents}
+  .lb-who{order:-1;padding:12px 64px 12px 16px}
+  .lb-cap{padding:14px 20px 0}
+  .lb-note{margin:16px 20px 20px}
+  .lb-x{top:10px;right:8px;background:transparent}
+}
 @media (min-width:760px){
   .lb-in{grid-template-columns:auto 340px;width:auto;overflow:hidden}
   .lb-img{width:auto;height:min(82dvh,720px)}
@@ -573,9 +581,9 @@ h1.rv.in{transform:none}
     <h2 class="rv">Made to <span class="it">stop the scroll.</span></h2>
     <p class="lead rv">Sample posts we designed for different kinds of local business.</p>
     <div class="shots">
-      <figure class="rv"><button class="shot" type="button" data-post="barber"><img src="img/post-barber.jpg" alt="Sample barber post" width="720" height="900"></button><figcaption class="cap">Barber, weekend bookings</figcaption></figure>
-      <figure class="rv d1"><button class="shot" type="button" data-post="gym"><img src="img/post-gym.jpg" alt="Sample gym post" width="720" height="900"></button><figcaption class="cap">Gym, challenge launch</figcaption></figure>
-      <figure class="rv d2"><button class="shot" type="button" data-post="florist"><img src="img/post-roses-v2.jpg" alt="Sample florist post" width="720" height="900"></button><figcaption class="cap">Florist, delivery promo</figcaption></figure>
+      <figure class="rv"><button class="shot" type="button" data-post="barber"><img src="img/post-barber-v3.jpg" alt="Sample barber post: walk-ins Saturday 8 till 2" width="1080" height="1350" loading="lazy"></button><figcaption class="cap">Barber, Saturday walk-ins</figcaption></figure>
+      <figure class="rv d1"><button class="shot" type="button" data-post="gym"><img src="img/post-gym-v2.jpg" alt="Sample gym post: 6 week strength challenge starts Monday" width="1080" height="1350" loading="lazy"></button><figcaption class="cap">Gym, challenge launch</figcaption></figure>
+      <figure class="rv d2"><button class="shot" type="button" data-post="florist"><img src="img/post-florist-v3.jpg" alt="Sample florist post: order by 12 for delivery today" width="1080" height="1350" loading="lazy"></button><figcaption class="cap">Florist, same-day delivery</figcaption></figure>
     </div>
     <div class="ba rv">
       <div class="ba-txt"><h3>Before <span class="it">&amp; after.</span></h3><p>A sample makeover for a local barber. Same shop, same chairs. The difference is a real brand, posts with a reason to book, and a page that looks open. Drag to compare.</p></div>
@@ -926,9 +934,9 @@ r.addEventListener('pointerdown',function(){r.dataset.touched='1'})})();</script
     dealer:{n:'redgummotors',l:'Cardiff, NSW',c:'#9c1f1a',t:"Just in: 1988 Hilux single cab 4x4 with the tray and bull bar. Two owners, full service history, and it still drives the way it should. $18,990 drive away. Come down for a test drive any day this week."},
     bakery:{n:'wrenbakehouse',l:'Merewether, NSW',c:'#6b4a2e',t:"Seeded sourdough comes out of the oven at 7 and it's usually gone by 10. Want one kept aside? Message us before 8 and we'll leave it at the counter with your name on it."},
     salon:{n:'marlowhair',l:'Merewether, NSW',c:'#2b2b2b',t:"Soft balayage by Tash. We kept her natural root and blended the blonde through the lengths, so it grows out without a hard line. Tash has two spots left before Christmas, book through the link in our bio."},
-    barber:{n:'fadeandco',l:'Newcastle, NSW',c:'#e8452c',img:'img/post-barber.jpg',t:"Walk-ins Saturday 8 till 2. Can't wait around? Book a time through the link in our bio and you'll be in and out before the footy."},
-    gym:{n:'graftstrengthco',l:'Newcastle, NSW',c:'#7a8f12',img:'img/post-gym.jpg',t:"Our 6 week strength challenge starts Monday. Three coached sessions a week, a lift test at the start and the end, and a crew that keeps you turning up. 12 spots left, DM us IN to join."},
-    florist:{n:'wildstemflorist',l:'Newcastle, NSW',c:'#5a1f22',img:'img/post-roses-v2.jpg',t:"Order by 12 and we'll have it at their door today. Fresh stems that last the week, wrapped up and delivered across Newcastle and Lake Mac."}
+    barber:{n:'fadeandco',l:'Islington, NSW',c:'#e8452c',img:'img/post-barber-v3.jpg',t:"Walk-ins Saturday 8 till 2. Can't wait around? Book a time through the link in our bio and you'll be in and out before the footy."},
+    gym:{n:'graftstrengthco',l:'Broadmeadow, NSW',c:'#7a8f12',img:'img/post-gym-v2.jpg',t:"Our 6 week strength challenge starts Monday. Three coached sessions a week, a lift test at the start and the end, and a crew that keeps you turning up. 12 spots left, DM us IN to join."},
+    florist:{n:'wildstemflorist',l:'Charlestown, NSW',c:'#b23a5a',img:'img/post-florist-v3.jpg',t:"Order by 12 and we'll have it at their door today. Fresh stems that last the week, wrapped up and delivered across Newcastle and Lake Mac."}
   };
   var lb=document.getElementById('lb');
   if(lb&&lb.showModal){
