@@ -111,8 +111,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .check .form .err{color:#ff9d9d}
 .form .sending{opacity:.6;pointer-events:none}
 /* sections */
-section{padding:96px 0}
-h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,88px);line-height:1;letter-spacing:-.01em;word-spacing:.04em}
+section{padding:72px 0}
+h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,88px);line-height:1;letter-spacing:-.01em;word-spacing:.04em;text-wrap:balance}
 
 .lead{color:#bfbcb5;max-width:34em;font-size:18px;margin-top:22px}
 
@@ -173,25 +173,49 @@ h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,
 .more a{color:var(--blue-2)}
 @media (min-width:760px){.tips{grid-template-columns:repeat(3,1fr)}}
 
-.revs{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
-.rev{padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;gap:22px}
-.rev blockquote{font-size:17px;line-height:1.6;color:#d9d6cf;flex:1}
-.rev blockquote mark{background:none;color:var(--text);font-weight:600;box-shadow:inset 0 -.3em 0 rgba(36,164,204,.45)}
-.rev.big blockquote{font-size:19px}
-.rev-col{display:grid;gap:12px}
-.rev.partner blockquote{font-family:"Archivo",sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#cfccc5}
-.rev figcaption{display:flex;flex-direction:column;gap:2px;padding-top:18px;border-top:1px solid var(--line)}
-.rev figcaption b{font-weight:800}
-.rev figcaption span{color:var(--mute);font-size:14px}
-@media (min-width:760px){.revs{grid-template-columns:1.25fr 1fr;align-items:stretch}}
+/* reviews + meet: the one light part of the page */
+#reviews,#meet{background:#fff;color:var(--ink);--text:#111214;--mute:#5d6066}
+#reviews{padding-bottom:0}
+.say{font-variation-settings:"wdth" 92;font-variant-ligatures:no-common-ligatures;font-size:clamp(34px,11.2vw,60px);line-height:1.02;letter-spacing:0}
+.rev .full{margin-top:20px;max-width:34em;line-height:1.6;color:#3b3e44}
+.rev figcaption{margin-top:16px;font-size:16px;color:var(--mute)}
+.rev figcaption b{display:block;font-weight:700;color:var(--ink)}
+.rev.two{margin-top:64px}
+.rev.two .say{font-size:32px;line-height:1.1}
+.sgh{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:18px;font-weight:700;line-height:1.35}
+@media (min-width:760px){
+  .say{font-size:clamp(68px,8.6vw,124px);line-height:.96;max-width:9.5em}
+  .rev.one{display:grid;grid-template-columns:1fr 2fr;column-gap:40px}
+  .rev.one .say{grid-column:1/-1}
+  .rev.one figcaption,.rev.one .full{margin-top:40px}
+  .rev .full{font-size:18px}
+  .rev.two,.sgh{margin-left:calc((100% - 40px)/3 + 40px)}
+  .rev.two{margin-top:104px}
+  .rev.two .say{font-size:clamp(36px,3.4vw,48px);line-height:1.04;max-width:none}
+  .rev.two .full{margin-top:24px}
+  .sgh{margin-top:88px}
+}
 
-.meet{display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
-.meet-photo{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
-.meet-photo img.me{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+#meet{position:relative;padding-bottom:0}
+.wrap.meet{display:grid;gap:32px;grid-template-columns:1fr;padding:0}
+.meet-photo{position:relative;z-index:2;order:2;aspect-ratio:4/5;margin-bottom:-72px;overflow:hidden}
+.meet-text{padding:0 20px}
+#meet .lead{color:#3b3e44}
+.meet-text .btn.line{border-color:var(--ink)}
+.meet-text .btn.line:hover{background:var(--ink);color:#fff}
+#meet+section{padding-top:144px}
+.meet-photo img.me{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 .meet-text .lead{margin-top:18px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .facts span{font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:#cfccc5}
-@media (min-width:760px){.meet{grid-template-columns:.85fr 1.15fr;gap:72px}}
+@media (min-width:760px){
+  #meet{padding-top:128px}
+  #meet::after{content:"";position:absolute;z-index:1;right:0;bottom:0;width:62%;height:20px;background:var(--blue)}
+  .wrap.meet{max-width:none;grid-template-columns:46% 1fr;gap:0;align-items:end}
+  .meet-photo{order:0;aspect-ratio:auto;align-self:stretch;min-height:clamp(640px,60vw,980px);margin-bottom:-120px;border-radius:0 8px 0 0}
+  .meet-text{max-width:760px;padding:0 clamp(32px,5vw,72px) 112px}
+  #meet+section{padding-top:208px}
+}
 
 /* plans */
 .plans{margin-top:48px;display:grid;gap:12px;grid-template-columns:1fr}
@@ -377,7 +401,7 @@ h1.rv.in{transform:none}
   .addons{grid-template-columns:1fr 1fr}
   .free{margin:0 32px;padding:110px 40px}
   .contact-grid{grid-template-columns:1fr 1fr;align-items:end}
-  section{padding:140px 0}
+  section{padding:96px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -389,7 +413,7 @@ h1.rv.in{transform:none}
 }
 
 /* Eden's review: the result line first, the whole message one tap away */
-.rev-more{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--blue-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rev-more{align-self:flex-start;border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:600;color:#0f6f90;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:12px;min-height:32px}
 .rev .long,.rev.open .short,.rev.open .rev-more{display:none}
 .rev.open .long{display:block}
 @media (min-width:760px){.rev .short,.rev .rev-more{display:none}.rev .long{display:block}}
@@ -466,25 +490,21 @@ h1.rv.in{transform:none}
 
 <section id="reviews">
   <div class="wrap">
-    <h2 class="rv">Don't take <span class="it">our word.</span></h2>
-    <div class="revs">
-      <figure class="rev big rv">
-                <blockquote class="short">"&hellip;I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago."</blockquote>
-        <blockquote class="long">"Hey Reece, just wanted to say a massive thanks for everything you've done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. <mark>I landed a client off ten emails</mark>, which I wouldn't have even tried a couple of months ago. Really appreciate you bro, keen to keep building it."</blockquote>
+    <figure class="rev one">
+      <h2 class="say rv">&ldquo;I landed a client off ten emails.&rdquo;</h2>
+      <figcaption><b>Eden</b>Vista Property Visuals</figcaption>
+      <div class="full">
+        <blockquote class="short">&ldquo;&hellip;I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. I landed a client off ten emails, which I wouldn&rsquo;t have even tried a couple of months ago.&rdquo;</blockquote>
+        <blockquote class="long">&ldquo;Hey Reece, just wanted to say a massive thanks for everything you&rsquo;ve done for VPV. So stoked with the website, and the Insta finally feels like a real growing business page, and for getting me on track to grow. Honestly the biggest thing has been the confidence though. I was kinda nervous putting myself out there, but having everything looking legit made it way easier to reach out to agents. I landed a client off ten emails, which I wouldn&rsquo;t have even tried a couple of months ago. Really appreciate you bro, keen to keep building it.&rdquo;</blockquote>
         <button class="rev-more" type="button">Read the full review</button>
-        <figcaption><b>Eden</b><span>Vista Property Visuals</span></figcaption>
-      </figure>
-      <div class="rev-col">
-        <figure class="rev rv d1">
-                    <blockquote>"Big thanks to Reece and Micaiah for getting my socials and content up to scratch. They started work and <mark>within 6 days I've already had potential clients reaching out</mark> through the new page they set up. Couldn't be happier with the result."</blockquote>
-          <figcaption><b>James</b><span>TAF Carpentry &amp; Joinery</span></figcaption>
-        </figure>
-        <figure class="rev partner rv d2">
-          <blockquote>Official social media partner of Singleton Greyhounds RLFC for the 2027 season.</blockquote>
-          <figcaption><b>Singleton Greyhounds</b><span>Rugby league club</span></figcaption>
-        </figure>
       </div>
-    </div>
+    </figure>
+    <figure class="rev two">
+      <h2 class="say rv">&ldquo;Within 6 days I&rsquo;ve already had potential clients reaching out.&rdquo;</h2>
+      <blockquote class="full">&ldquo;Big thanks to Reece and Micaiah for getting my socials and content up to scratch. They started work and within 6 days I&rsquo;ve already had potential clients reaching out through the new page they set up. Couldn&rsquo;t be happier with the result.&rdquo;</blockquote>
+      <figcaption><b>James</b>TAF Carpentry &amp; Joinery</figcaption>
+    </figure>
+    <p class="sgh">Official social media partner of Singleton Greyhounds RLFC for the 2027 season</p>
   </div>
 </section>
 
