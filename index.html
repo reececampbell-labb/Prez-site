@@ -68,7 +68,6 @@ a{color:inherit}
 
 /* hero */
 .hero{position:relative;display:flex;align-items:flex-end;padding:168px 0 40px;overflow:hidden;isolation:isolate}
-.eyebrow{font-size:16px;color:var(--mute);margin-bottom:24px}
 h1{font-weight:800;font-variation-settings:"wdth" 92;font-size:clamp(56px,15vw,190px);line-height:.88;letter-spacing:-.02em}
 
 .hero-foot{margin-top:34px;display:grid;gap:26px;grid-template-columns:1fr;align-items:end}
@@ -83,13 +82,11 @@ h1{font-weight:800;font-variation-settings:"wdth" 92;font-size:clamp(56px,15vw,1
 .btn,.pill{min-height:44px;transition:background .2s,color .2s,border-color .2s,transform .15s cubic-bezier(.23,1,.32,1)}
 .btn:active,.pill:active{transform:scale(.97)}
 .btn:has(.arrow){padding:10px 10px 10px 22px;gap:16px}
-.pill:has(.arrow){padding:6px 6px 6px 14px;gap:10px}
 .arrow{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;transition:background .2s,color .2s}
-.pill .arrow{width:30px;height:30px}
 .arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.23,1,.32,1)}
-.btn:hover .arrow svg,.pill:hover .arrow svg{transform:rotate(-45deg)}
+.btn:hover .arrow svg{transform:rotate(-45deg)}
 .btn.solid .arrow{background:#fff;color:var(--blue)}
-.btn.solid:hover .arrow,.pill:hover .arrow{background:var(--blue);color:#fff}
+.btn.solid:hover .arrow{background:var(--blue);color:#fff}
 .pill:hover{background:#fff;color:var(--ink)}
 
 
@@ -115,8 +112,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .form .sending{opacity:.6;pointer-events:none}
 /* sections */
 section{padding:96px 0}
-.label{font-size:16px;color:var(--blue);margin-bottom:20px;font-weight:600}
-.label b{color:var(--blue);font-weight:700}
 h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,88px);line-height:1;letter-spacing:-.01em;word-spacing:.04em}
 
 .lead{color:#bfbcb5;max-width:34em;font-size:18px;margin-top:22px}
@@ -138,7 +133,6 @@ h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,
 /* services: one clean list, a row per service */
 .svc{list-style:none;margin-top:56px;border-top:1px solid var(--line)}
 .svc-row{display:grid;grid-template-columns:1fr;padding:32px 0;border-bottom:1px solid var(--line)}
-.svc-txt .n{display:block;margin-bottom:10px;font-size:15px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
 .svc-txt h3{font-size:clamp(28px,4.2vw,48px);font-weight:800;font-variation-settings:"wdth" 96;line-height:1.04;letter-spacing:-.005em;transition:transform .5s cubic-bezier(.23,1,.32,1),color .3s}
 .svc-txt p{margin-top:10px;color:var(--mute);font-size:17px;max-width:30em}
 .trio,.site{margin-top:22px}
@@ -181,8 +175,6 @@ h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,
 
 .revs{margin-top:44px;display:grid;gap:12px;grid-template-columns:1fr}
 .rev{padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;gap:22px}
-.rev .stars{color:var(--blue-2);letter-spacing:4px;font-size:15px}
-.rev.partner .stars{font-size:15px;font-weight:600;letter-spacing:0}
 .rev blockquote{font-size:17px;line-height:1.6;color:#d9d6cf;flex:1}
 .rev blockquote mark{background:none;color:var(--text);font-weight:600;box-shadow:inset 0 -.3em 0 rgba(36,164,204,.45)}
 .rev.big blockquote{font-size:19px}
@@ -210,6 +202,7 @@ h2{font-weight:800;font-variation-settings:"wdth" 96;font-size:clamp(38px,7.5vw,
 .plan .pn{font-size:18px;font-weight:700;color:var(--mute)}
 .plan .amt{font-weight:800;font-variation-settings:"wdth" 82;font-size:68px;line-height:1;letter-spacing:-.015em;margin-top:18px;font-variant-numeric:tabular-nums}
 .plan .amt small{font-size:17px;font-weight:500;color:var(--mute);letter-spacing:0;font-variation-settings:"wdth" 100}
+.plan .amt.word{font-variation-settings:"wdth" 92;font-size:58px;line-height:68px;letter-spacing:0}
 
 .plan .for{color:var(--mute);margin-top:10px;font-size:15px}
 .plan ul{list-style:none;margin:22px 0 26px;flex:1}
@@ -303,9 +296,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px}
 .bl-line{margin-top:48px;margin-left:auto;width:60%;height:3px;border-radius:3px;background:var(--blue)}
 .biglogo{width:100%;max-width:1136px;margin-top:14px;opacity:.95}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1)}
-.rv.in{opacity:1;transform:none}
+/* text and cards just sit there. Only headlines, photos and posts move in. */
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 /* photos settle in: start zoomed, ease back as they come into view */
 .meet-photo img.me{transform:scale(1.14);transition:transform 1.6s cubic-bezier(.23,1,.32,1)}
@@ -421,7 +412,7 @@ h1.rv.in{transform:none}
       <a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#plans">Plans</a><a href="#advice">Free advice</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-r">
-      <a class="pill" href="#free">Free week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="pill" href="#free">Free week</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -432,10 +423,9 @@ h1.rv.in{transform:none}
     <div class="bars-deco hero-bars" aria-hidden="true"><i class="bb" style="width:46%"></i><i class="bb" style="width:30%;margin-left:48%"></i></div>
 
   <div class="wrap" style="width:100%">
-    <p class="eyebrow rv">Social media &middot; Content &middot; Websites</p>
     <h1 class="rv d1">Presence,<br><span class="it">by design.</span></h1>
     <div class="hero-foot">
-      <p class="rv d2">Your customers check your page before they ever walk in. We make sure it looks as good as the real thing.</p>
+      <p class="rv d2">We do social media and websites for Newcastle businesses. Your customers check your page before they walk in, so we make sure it looks as good as the real thing.</p>
       <div class="ctas rv d3">
         <a class="btn solid" href="#free">Get a free mock-up week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="btn line" href="#plans">See plans</a>
@@ -449,26 +439,25 @@ h1.rv.in{transform:none}
   <div class="row"><button class="post" type="button" data-post="pub"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675"></button><button class="post" type="button" data-post="mechanic"><img src="img/post-mechanic-sm.jpg" alt="Sample mechanic post: logbook service, $229" width="540" height="675"></button><button class="post" type="button" data-post="realestate"><img src="img/post-realestate-sm.jpg" alt="Sample real estate post: open Saturday, 10 to 10:30am" width="540" height="675"></button><button class="post" type="button" data-post="fish"><img src="img/post-fish-sm.jpg" alt="Sample fish and chip shop post: fish and chips, $14" width="540" height="675"></button><button class="post" type="button" data-post="carpenter"><img src="img/post-carpenter-sm.jpg" alt="Sample carpenter post: day 3, joists are in" width="540" height="675"></button><button class="post" type="button" data-post="tattoo"><img src="img/post-tattoo-sm.jpg" alt="Sample tattoo studio post: flash day this Saturday" width="540" height="675"></button><button class="post" type="button" data-post="groomer" tabindex="-1" aria-hidden="true"><img src="img/post-groomer-sm.jpg" alt="Sample dog groomer post: fresh cut, same goofy grin" width="540" height="675"></button></div>
   <div class="row"><button class="post" type="button" data-post="dealer"><img src="img/post-dealer-sm.jpg" alt="Sample car dealer post: 1988 Hilux 4x4 tray, $18,990" width="540" height="675"></button><button class="post" type="button" data-post="plumber"><img src="img/post-plumber-sm.jpg" alt="Sample plumber post: leak under the sink?" width="540" height="675"></button><button class="post" type="button" data-post="bakery"><img src="img/post-bakery-sm.jpg" alt="Sample bakery post: out of the oven at 7, usually gone by 10" width="540" height="675"></button><button class="post" type="button" data-post="groomer"><img src="img/post-groomer-sm.jpg" alt="Sample dog groomer post: fresh cut, same goofy grin" width="540" height="675"></button><button class="post" type="button" data-post="salon"><img src="img/post-salon-sm.jpg" alt="Sample salon post: soft balayage by Tash" width="540" height="675"></button><button class="post" type="button" data-post="surf"><img src="img/post-surf-sm.jpg" alt="Sample surf school post: kids' holiday lessons" width="540" height="675"></button><button class="post" type="button" data-post="mechanic" tabindex="-1" aria-hidden="true"><img src="img/post-mechanic-sm.jpg" alt="Sample mechanic post: logbook service, $229" width="540" height="675"></button></div>
 </div>
-<p class="strip-note wrap">Sample posts we designed for local businesses. Tap one to read the caption.</p>
+<p class="strip-note wrap">Sample posts for made-up local businesses. Tap one to read the caption.</p>
 
 
 <section id="services">
   <div class="wrap">
-    <p class="label rv">What we do</p>
     <h2 class="rv">Everything your page needs.</h2>
     <ol class="svc">
       <li class="svc-row rv">
-        <div class="svc-txt"><span class="n">01</span><h3>Posts and stories</h3><p>Made from your own photos, with captions written in your voice.</p></div>
+        <div class="svc-txt"><h3>Posts and stories</h3><p>Made from your own photos, with captions written in your voice.</p></div>
         <div class="trio"><button type="button" data-post="pub"><img src="img/post-pub-sm.jpg" alt="Sample pub post: $6 schooners, Fridays 4 till 6" width="540" height="675" loading="lazy"></button><button type="button" data-post="tattoo"><img src="img/post-tattoo-sm.jpg" alt="Sample tattoo studio post: flash day this Saturday" width="540" height="675" loading="lazy"></button><button type="button" data-post="groomer"><img src="img/post-groomer-sm.jpg" alt="Sample dog groomer post: fresh cut, same goofy grin" width="540" height="675" loading="lazy"></button></div>
       </li>
       <li class="svc-row half rv">
-        <div class="svc-txt"><span class="n">02</span><h3>A plan for the month</h3><p>Built around what's on at your business, so every post has a job.</p></div>
+        <div class="svc-txt"><h3>A plan for the month</h3><p>Built around what's on at your business, so every post has a job.</p></div>
       </li>
       <li class="svc-row half rv d1">
-        <div class="svc-txt"><span class="n">03</span><h3>Google Business Profile</h3><p>A fresh post on your Google listing every week, so you look open when people find you on Maps.</p></div>
+        <div class="svc-txt"><h3>Google Business Profile</h3><p>A fresh post on your Google listing every week, so you look open when people find you on Maps.</p></div>
       </li>
       <li class="svc-row rv">
-        <div class="svc-txt"><span class="n">04</span><h3>Websites</h3><p>Designed, built, hosted and looked after. Add one to any plan. This one's a sample we made for a café.</p></div>
+        <div class="svc-txt"><h3>Websites</h3><p>Designed, built, hosted and looked after. Add one to any plan. The café here is a sample.</p></div>
         <div class="site"><img data-px="-36" src="img/sample-site-v2.jpg" alt="Sample website for a café" width="960" height="600" loading="lazy"></div>
       </li>
     </ol>
@@ -477,7 +466,6 @@ h1.rv.in{transform:none}
 
 <section id="reviews">
   <div class="wrap">
-    <p class="label rv">Reviews</p>
     <h2 class="rv">Don't take <span class="it">our word.</span></h2>
     <div class="revs">
       <figure class="rev big rv">
@@ -492,7 +480,6 @@ h1.rv.in{transform:none}
           <figcaption><b>James</b><span>TAF Carpentry &amp; Joinery</span></figcaption>
         </figure>
         <figure class="rev partner rv d2">
-          <div class="stars" aria-hidden="true">Partner</div>
           <blockquote>Official social media partner of Singleton Greyhounds RLFC for the 2027 season.</blockquote>
           <figcaption><b>Singleton Greyhounds</b><span>Rugby league club</span></figcaption>
         </figure>
@@ -505,19 +492,17 @@ h1.rv.in{transform:none}
   <div class="wrap meet">
     <div class="meet-photo rv"><img class="me" data-px="-34" src="img/reece-meet.jpg" alt="Reece, founder of Prez Digital" width="941" height="1672" style="object-position:50% 28%"></div>
     <div class="meet-text">
-      <p class="label rv">Meet me</p>
       <h2 class="rv">G'day, I'm <span class="it">Reece.</span></h2>
       <p class="lead rv">I'm young, I grew up on the apps your customers scroll every day, and I know what makes people stop on a post. But I've also done the hard yards. I've worked shifts in the mines and nights behind a bar, so I know what it's like to be flat out all week and still need the business to look the part.</p>
       <p class="lead rv">I've spent the last six years painting murals and large-scale artwork, with a Cert III in Visual Arts and Design. That eye goes into every post. No templates and no cookie-cutter feeds, just a look that's yours.</p>
       <p class="lead rv">When you message Prez, you're talking to me. Not a call centre.</p>
-      <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn line rv" href="#contact" style="margin-top:28px">Say g'day</a>
     </div>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <p class="label rv">How it works</p>
     <h2 class="rv">Three steps. <span class="it">That's it.</span></h2>
     <div class="steps">
       <div class="step" style="--i:0"><div class="sc"><span class="k">1</span><h3>You send the photos</h3><p>Straight off your phone, with a quick note on what's coming up. New stock, a job you finished, an event, a special.</p></div></div>
@@ -530,7 +515,6 @@ h1.rv.in{transform:none}
 <section id="plans" style="position:relative;overflow:hidden">
   
   <div class="wrap">
-    <p class="label rv">Plans</p>
     <h2 class="rv">Pick your <span class="it">pace.</span></h2>
     <div class="plans">
       <div class="plan hot rv">
@@ -607,7 +591,7 @@ h1.rv.in{transform:none}
       <label>Instagram or Facebook<input name="page" placeholder="@yourbusiness"></label>
     </div>
     <label>What's coming up? <small>Optional</small><textarea name="coming_up" placeholder="New menu, an event, a job you just finished"></textarea></label>
-    <button class="btn" type="submit">Get my free week <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="btn" type="submit">Get my free week</button>
     <small>I'll text or email you within a day to grab your photos.</small>
   </form>
   <p class="sent">Got it, thanks. I'll be in touch within a day to grab your photos.</p>
@@ -615,7 +599,6 @@ h1.rv.in{transform:none}
 
 <section id="faq">
   <div class="wrap">
-    <p class="label rv">Questions</p>
     <h2 class="rv">Good <span class="it">questions.</span></h2>
     <div class="faq">
       <details class="rv"><summary>What do I need to send you?</summary><p>Photos from your phone and a quick note on what's coming up. That's it. We handle the design and captions, and on Full Media the posting too.</p></details>
@@ -631,7 +614,6 @@ h1.rv.in{transform:none}
 
 <section id="advice">
   <div class="wrap">
-    <p class="label rv">Free advice</p>
     <h2 class="rv">On the <span class="it">house.</span></h2>
     <div class="check rv" id="check">
       <div>
@@ -647,7 +629,7 @@ h1.rv.in{transform:none}
           <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Your page<input name="page" placeholder="@yourbusiness" required><span class="err">Please fill this in</span></label>
           <label>Where should I send the fixes?<input name="contact" placeholder="Phone or email" autocomplete="email" required><span class="err">Please fill this in</span></label>
-          <button class="btn solid" type="submit">Check my page <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <button class="btn solid" type="submit">Check my page</button>
         </form>
         <p class="sent">Thanks. Your 3 fixes are on the way within 24 hours.</p>
       </div>
@@ -659,7 +641,6 @@ h1.rv.in{transform:none}
 <section id="contact">
   <div class="wrap contact-grid">
     <div>
-      <p class="label rv">Contact</p>
       <h2 class="rv">Let's build <span class="it">yours.</span></h2>
       <p class="lead rv">Email, call, text or DM. We usually get back to you the same day.</p>
       <button class="copy rv" type="button" data-copy="admin@prez.digital">Copy email address</button>
@@ -683,7 +664,7 @@ h1.rv.in{transform:none}
       <div class="divider in" aria-hidden="true" style="height:auto"><i style="display:none"></i><i></i></div>
     </div>
     <div class="foot-row">
-      <span>Prez Digital &middot; Newcastle, NSW</span>
+      <span>Prez Digital, Newcastle NSW</span>
       <span>ABN 58 142 194 381</span>
     </div>
     <div class="bl-line"></div><img class="biglogo" src="img/logo-white-lg.png" alt="Prez Digital" width="1400" height="273">
